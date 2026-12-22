@@ -160,6 +160,48 @@ a.call{display:inline-flex;align-items:center;justify-content:center;min-height:
   .panel{box-shadow:none;padding:0;margin-bottom:16px}
   .timeline li{grid-template-columns:110px minmax(0,1fr)}
 }
+/* == SECTION: UI REVISI == */
+:root{--bg:#f6f7f5;--surface:#fff;--sunk:#eef1ee;--ink:#17211c;--muted:#66746d;--line:#e3e8e4;--sirih:#1d5a45;--serif:var(--sans)}
+:root[data-theme=dark]{--bg:#0e1411;--surface:#161e1a;--sunk:#202a25;--ink:#e8eeea;--muted:#98a89f;--line:#29352f;--sirih:#8fcdb2}
+body{letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1{font-size:1.5rem;letter-spacing:-.025em}h2{font-size:1.1rem;letter-spacing:-.015em}
+header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.panel,.card,.tablewrap{border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+button{border-radius:12px;font-weight:500}
+main{padding-bottom:150px}
+.cover{justify-content:space-between;border-radius:20px;background:linear-gradient(135deg,#1d5a45,#123a2d)}
+.cover h1{font-size:1.35rem}
+.count{text-align:center;flex:none}.count b{display:block;font-size:2.6rem;line-height:1;color:#e8cd85}.count span{font-size:.8rem}
+.shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.shortcuts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;font-size:.72rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+.shortcuts svg{width:24px;height:24px;stroke:var(--sirih)}
+.stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;min-width:0}
+.donut{--p:0;width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-content:center;background:radial-gradient(closest-side,var(--surface) 76%,transparent 78%),conic-gradient(var(--sirih) calc(var(--p)*1%),var(--sunk) 0)}
+.donut.over{background:radial-gradient(closest-side,var(--surface) 76%,transparent 78%),conic-gradient(var(--mawar) 100%,var(--sunk) 0)}
+.scroll{max-height:360px;overflow-y:auto;overscroll-behavior:auto}
+.progress{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.cols{display:flex;gap:2px;flex:1 0 100%;min-width:0;overflow-x:auto}
+.cols button{flex:1 1 0;min-width:40px;font-size:.75rem;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border:0;background:none;white-space:nowrap}
+.cols button[aria-pressed=true]{background:var(--sunk)}
+.col{width:14px;height:64px;border-radius:9px;background:var(--sunk);display:flex;align-items:flex-end;overflow:hidden}
+.col i{display:block;width:100%;background:var(--sirih);border-radius:9px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--sirih);border-bottom-color:var(--sirih);font-weight:700}
+.form2{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px}.form2 label{margin:6px 0}.form2>button{margin-top:10px}
+.setlist{margin:10px 0}
+.setrow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 4px}
+.setrow>span:first-child{min-width:0;overflow-wrap:anywhere}.setrow b,.setrow .small{display:block}
+.stage{position:relative;aspect-ratio:3/4;margin:10px 0;border:1px solid var(--line);border-radius:18px;background:var(--surface) radial-gradient(var(--line) 1px,transparent 1px) 0 0/18px 18px;overflow:hidden}
+.aisle{position:absolute;top:3%;left:25%;right:25%;text-align:center;padding:8px;border-radius:10px;background:var(--sunk);font-size:.8rem;font-weight:700}
+.table{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;padding:0;border-radius:50%;border:3px solid var(--sirih);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:.75rem;overflow:hidden}
+.table.full{border-color:var(--mawar)}
+.table.move{touch-action:none;cursor:grab;border-style:dashed}
+.table:active{transform:translate(-50%,-50%)}
+.table.hit,.setrow.hit{transition:none;background:#e8cd85;color:#17211c}
+@media(min-width:768px){.shortcuts{grid-template-columns:repeat(8,minmax(0,1fr))}.stats4{grid-template-columns:repeat(4,minmax(0,1fr))}.form2{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{aspect-ratio:16/10}main{padding-bottom:100px}}
+@media(min-width:768px){.cols{flex-basis:0}}
 </style>
 </head>
 <body>
@@ -267,7 +309,7 @@ Object.assign(CONFIG.modules, {
     { key: "status", label: "Status", type: "select", col: true, options: ["Survei", "Nego", "Deal", "Lunas"] },
     { key: "harga", label: "Harga kontrak", type: "currency", col: true },
     { key: "kontrak", label: "Kontrak", type: "url" },
-    { key: "rating", label: "Rating", type: "select", col: true, options: ["1", "2", "3", "4", "5"] },
+    { key: "rekening", label: "Rekening (bank & nomor)", type: "text", col: true },
     { key: "catatan", label: "Catatan", type: "notes" }
   ] },
   jadwal: { label: "Jadwal Bayar", item: "jadwal", icon: "clock", titleField: "vendor", roles: { date: "jatuhTempo", status: "status" }, doneValue: "Lunas", fields: [
@@ -307,13 +349,6 @@ Object.assign(CONFIG.modules, {
     { key: "kapasitas", label: "Kapasitas", type: "number", required: true, col: true },
     { key: "catatan", label: "Catatan", type: "notes" }
   ] },
-  seserahan: { label: "Seserahan", item: "seserahan", icon: "gift", titleField: "item", roles: { status: "status" }, doneValue: "Dibeli", fields: [
-    { key: "item", label: "Item", type: "text", required: true, col: true },
-    { key: "jumlah", label: "Jumlah", type: "number", required: true, col: true },
-    { key: "anggaran", label: "Anggaran", type: "currency", col: true },
-    { key: "status", label: "Status beli", type: "select", col: true, options: ["Belum", "Dibeli"] },
-    { key: "pic", label: "PIC", type: "person", col: true }
-  ] }
 });
 
 // == SECTION: CONFIG TAHAP 4 ==
@@ -324,8 +359,7 @@ Object.assign(CONFIG.modules, {
     { key: "selesai", label: "Jam selesai", type: "text", col: true },
     { key: "kegiatan", label: "Kegiatan", type: "text", required: true, col: true },
     { key: "lokasi", label: "Lokasi", type: "text", col: true },
-    { key: "pic", label: "PIC", type: "person", col: true },
-    { key: "vendor", label: "Vendor terkait", type: "select", col: true, options: [] }
+    { key: "vendor", label: "PIC (vendor)", type: "select", col: true, options: [] }
   ] },
   musik: { label: "Musik", item: "lagu", icon: "music", titleField: "judul", fields: [
     { key: "judul", label: "Judul", type: "text", required: true, col: true },
@@ -413,8 +447,14 @@ function moduleDef(key) {
   return { ...base, key, fields, label: m.labels[key] || base.label, doneValue: m.done[key] || base.doneValue };
 }
 const fieldOf = (def, key) => def.fields.find(f => f.key === key);
-const itemsOf = key => Object.values(state.records).filter(r => r.module === key && !r.deleted);
-const personName = id => state.records[id] && !state.records[id].deleted ? state.records[id].data.nama : "";
+// Tampilkan nama asli menggantikan "Saya" dan "Pasangan".
+const NAME_FROM_INFO = { "p-saya": "nama1", "p-pasangan": "nama2" };
+function withName(r) {
+  const real = NAME_FROM_INFO[r.id] && meta().info[NAME_FROM_INFO[r.id]];
+  return real && ["Saya", "Pasangan"].includes(r.data.nama) ? { ...r, data: { ...r.data, nama: real } } : r;
+}
+const itemsOf = key => Object.values(state.records).filter(r => r.module === key && !r.deleted).map(withName);
+const personName = id => state.records[id] && !state.records[id].deleted ? withName(state.records[id]).data.nama : "";
 const isDone = (def, r) => Boolean(def.roles?.status) && r.data[def.roles.status] === def.doneValue;
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
@@ -925,17 +965,23 @@ function drawChart(def, tasks) {
 }
 
 // == SECTION: SETTINGS ==
+let settingsTab = "wedding", settingsModule = "checklist";
+function applySetting(change) { document.activeElement?.blur(); saveMeta(change); }
+function setRow(title, detail, onclick) {
+  return h("button", { class: "setrow", onclick }, h("span", {}, h("b", {}, title), detail ? h("span", { class: "small muted" }, detail) : ""), h("span", { class: "muted", "aria-hidden": "true" }, "›"));
+}
 function renderSettings() {
+  const tabs = [["wedding", "Pernikahan"], ["fields", "Modul & field"], ["app", "Aplikasi"]];
+  const body = { wedding: infoForm, fields: fieldsPane, app: appPane }[settingsTab]();
   $("#view").replaceChildren(
     h("div", { class: "head" }, h("h1", {}, "Pengaturan")),
-    infoForm(),
-    ...Object.keys(CONFIG.modules).map(moduleSettings),
-    cloudEnabled && state.user ? h("button", { onclick: logout }, `Keluar (${state.user.email})`) : "");
+    h("div", { class: "tabs", role: "tablist" }, tabs.map(([id, label]) => h("button", { role: "tab", "aria-selected": String(settingsTab === id), onclick: () => { settingsTab = id; document.activeElement?.blur(); render(); } }, label))),
+    body);
 }
 function infoForm() {
   const info = meta().info;
   const defs = [
-    { key: "nama1", label: "Nama mempelai 1", type: "text" }, { key: "nama2", label: "Nama mempelai 2", type: "text" },
+    { key: "nama1", label: "Nama kamu", type: "text" }, { key: "nama2", label: "Nama pasangan", type: "text" },
     { key: "tanggal", label: "Tanggal pernikahan", type: "date" }, { key: "lokasi", label: "Lokasi", type: "text" },
     { key: "anggaran", label: "Target anggaran total", type: "currency" }];
   const inputs = defs.map(f => ({ f, el: inputFor(f, info[f.key]) }));
@@ -947,57 +993,68 @@ function infoForm() {
     }
     document.activeElement?.blur();
     saveMeta(m => m.info = out);
-    toast("Info pernikahan tersimpan");
+    toast("Tersimpan");
   };
-  return h("section", { class: "panel", style: "margin-bottom:14px" }, h("h2", {}, "Info pernikahan"),
+  return h("section", { class: "panel form2" },
     inputs.map(({ f, el }) => h("label", { class: "f" }, f.label, el)),
-    h("div", { class: "actions" }, h("button", { class: "primary", onclick: save }, "Simpan info")));
+    h("button", { class: "primary", onclick: save }, "Simpan"));
 }
-const openPanels = new Set();
-function panel(id, title, ...body) {
-  return h("details", { class: "panel", open: openPanels.has(id), ontoggle: e => e.target.open ? openPanels.add(id) : openPanels.delete(id) }, h("summary", {}, title), body);
+function fieldsPane() {
+  if (!CONFIG.modules[settingsModule]) settingsModule = "checklist";
+  const def = moduleDef(settingsModule);
+  const picker = h("select", { value: settingsModule, "aria-label": "Pilih modul", onchange: e => { settingsModule = e.target.value; e.target.blur(); render(); } },
+    Object.keys(CONFIG.modules).map(k => h("option", { value: k }, moduleDef(k).label)));
+  const rename = h("input", { value: def.label, maxlength: 60, onchange: e => applySetting(m => { const v = e.target.value.trim(); if (v) m.labels[def.key] = v; else delete m.labels[def.key]; }) });
+  return h("section", { class: "panel" },
+    h("div", { class: "form2" }, h("label", { class: "f" }, "Modul", picker), h("label", { class: "f" }, "Nama tampilan", rename)),
+    h("div", { class: "setlist" }, def.fields.map(f => setRow(f.label, FIELD_TYPES[f.type] + (["select", "multiselect"].includes(f.type) && f.options.length ? `, ${f.options.length} opsi` : ""), () => openField(def.key, f.key)))),
+    h("button", { class: "primary", onclick: () => openNewField(def.key) }, "+ Tambah field"));
 }
-// Setelah aksi pada satu kontrol, lepaskan fokus agar halaman digambar ulang.
-function applySetting(change) { document.activeElement?.blur(); saveMeta(change); }
-
-function moduleSettings(key) {
-  const def = moduleDef(key);
-  const rename = (path, fallback) => h("input", { value: path === key ? def.label : fieldOf(def, path.split(":")[1]).label, maxlength: 60, "aria-label": "Label " + fallback,
-    onchange: e => applySetting(m => { const v = e.target.value.trim(); if (v) m.labels[path] = v; else delete m.labels[path]; }) });
-  return panel(key, "Modul " + def.label,
-    h("label", { class: "f" }, "Nama modul", rename(key, def.label)),
-    def.fields.map(f => fieldSettings(def, f, rename(`${key}:${f.key}`, f.label))),
-    newFieldForm(def));
+function appPane() {
+  return h("section", { class: "panel setlist" },
+    setRow("Tema", document.documentElement.dataset.theme === "dark" ? "Gelap" : "Terang", () => { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); render(); }),
+    setRow("Data & backup", "Excel, CSV, JSON", () => go("data")),
+    cloudEnabled && state.user ? setRow("Keluar", state.user.email, logout) : "");
 }
-function fieldSettings(def, f, labelInput) {
-  const custom = (meta().custom[def.key] || []).some(c => c.key === f.key);
-  const hasOptions = ["select", "multiselect"].includes(f.type);
-  return panel(`${def.key}:${f.key}`, `${f.label} (${FIELD_TYPES[f.type]})`,
-    h("label", { class: "f" }, "Label", labelInput),
-    hasOptions ? optionEditor(def, f) : "",
+function sheet(title, ...body) {
+  const dlg = $("#dlg");
+  dlg.replaceChildren(h("h2", {}, title), ...body, h("div", { class: "actions" }, h("button", { onclick: () => dlg.close() }, "Selesai")));
+  if (!dlg.open) dlg.showModal();
+}
+function openField(key, fieldKey) {
+  const def = moduleDef(key), f = fieldOf(def, fieldKey);
+  if (!f) return $("#dlg").close();
+  const custom = (meta().custom[key] || []).some(c => c.key === f.key);
+  const label = h("input", { value: f.label, maxlength: 60, onchange: e => {
+    applySetting(m => { const v = e.target.value.trim(); if (v) m.labels[`${key}:${f.key}`] = v; else delete m.labels[`${key}:${f.key}`]; });
+    openField(key, fieldKey);
+  } });
+  sheet(f.label, h("label", { class: "f" }, "Label", label),
+    ["select", "multiselect"].includes(f.type) ? optionEditor(def, f) : "",
     custom ? h("button", { class: "danger", onclick: () => deleteField(def, f) }, "Hapus field ini") : "");
 }
 function optionEditor(def, f) {
-  const path = `${def.key}:${f.key}`;
+  const path = `${def.key}:${f.key}`, redraw = () => openField(def.key, f.key);
   const add = h("input", { placeholder: "Opsi baru", maxlength: 60 });
   const addOption = () => {
     const v = add.value.trim();
     if (!v || f.options.includes(v)) return toast(v ? "Opsi sudah ada." : "Tulis nama opsinya.");
     applySetting(m => m.options[path] = [...f.options, v]);
+    redraw();
   };
-  return h("div", {}, h("div", { class: "small muted" }, "Opsi dropdown"),
+  return h("div", {}, h("div", { class: "small muted" }, "Opsi"),
     f.options.map(o => h("div", { class: "opt" },
-      h("input", { value: o, "aria-label": "Opsi " + o, maxlength: 60, onchange: e => renameOption(def, f, o, e.target) }),
-      h("button", { class: "danger", onclick: () => deleteOption(def, f, o) }, "Hapus"))),
+      h("input", { value: o, "aria-label": "Opsi " + o, maxlength: 60, onchange: e => { renameOption(def, f, o, e.target); redraw(); } }),
+      h("button", { class: "danger", "aria-label": "Hapus opsi " + o, onclick: async () => { await deleteOption(def, f, o); redraw(); } }, "✕"))),
     h("div", { class: "opt" }, add, h("button", { onclick: addOption }, "Tambah")));
 }
 function renameOption(def, f, old, input) {
   const next = input.value.trim();
   if (!next || f.options.includes(next)) { input.value = old; return next !== old && toast("Nama opsi kosong atau sudah ada."); }
   for (const r of itemsOf(def.key)) {
-    const v = r.data[f.key];
-    if (v === old) writeRecord(r.id, r.module, { ...r.data, [f.key]: next });
-    else if (Array.isArray(v) && v.includes(old)) writeRecord(r.id, r.module, { ...r.data, [f.key]: v.map(x => x === old ? next : x) });
+    const v = state.records[r.id].data[f.key];
+    if (v === old) writeRecord(r.id, r.module, { ...state.records[r.id].data, [f.key]: next });
+    else if (Array.isArray(v) && v.includes(old)) writeRecord(r.id, r.module, { ...state.records[r.id].data, [f.key]: v.map(x => x === old ? next : x) });
   }
   applySetting(m => {
     m.options[`${def.key}:${f.key}`] = f.options.map(o => o === old ? next : o);
@@ -1010,12 +1067,15 @@ async function deleteOption(def, f, o) {
   if (await askConfirm(`Hapus opsi "${o}"? Data yang sudah memakainya tidak diubah.`)) applySetting(m => m.options[`${def.key}:${f.key}`] = f.options.filter(x => x !== o));
 }
 async function deleteField(def, f) {
-  if (await askConfirm(`Hapus field "${f.label}" dari ${def.label}?`)) applySetting(m => m.custom[def.key] = m.custom[def.key].filter(c => c.key !== f.key));
+  if (!(await askConfirm(`Hapus field "${f.label}" dari ${def.label}?`))) return;
+  $("#dlg").close();
+  applySetting(m => m.custom[def.key] = m.custom[def.key].filter(c => c.key !== f.key));
 }
-function newFieldForm(def) {
+function openNewField(key) {
+  const def = moduleDef(key);
   const name = h("input", { maxlength: 60 });
   const type = h("select", {}, Object.entries(FIELD_TYPES).map(([v, t]) => h("option", { value: v }, t)));
-  const options = h("input", { placeholder: "Contoh: Ya, Tidak, Mungkin" });
+  const options = h("input", { placeholder: "Ya, Tidak, Mungkin" });
   const optionsRow = h("label", { class: "f", hidden: true }, "Opsi (pisahkan dengan koma)", options);
   type.onchange = () => optionsRow.hidden = !["select", "multiselect"].includes(type.value);
   const add = () => {
@@ -1023,12 +1083,11 @@ function newFieldForm(def) {
     if (!label) return toast("Isi nama field.");
     if (def.fields.some(f => f.label.toLowerCase() === label.toLowerCase())) return toast("Nama field sudah dipakai.");
     if (!optionsRow.hidden && !list.length) return toast("Isi minimal satu opsi.");
-    applySetting(m => (m.custom[def.key] ||= []).push({ key: "c_" + newId(), label, type: type.value, options: list, col: true }));
+    $("#dlg").close();
+    applySetting(m => (m.custom[key] ||= []).push({ key: "c_" + newId(), label, type: type.value, options: list, col: true }));
     toast("Field ditambahkan");
   };
-  return panel(def.key + ":+", "Tambah field baru",
-    h("label", { class: "f" }, "Nama field", name), h("label", { class: "f" }, "Tipe", type), optionsRow,
-    h("button", { class: "primary", onclick: add }, "Tambah field"));
+  sheet("Field baru", h("label", { class: "f" }, "Nama", name), h("label", { class: "f" }, "Tipe", type), optionsRow, h("button", { class: "primary", onclick: add }, "Tambahkan"));
 }
 
 // == SECTION: EXPORT ==
@@ -1148,13 +1207,13 @@ function go(view) {
   window.scrollTo(0, 0);
 }
 let toastTimer;
+const toastEl = document.getElementById("toast");
 function toast(message) {
-  const el = $("#toast");
-  el.textContent = message; el.hidden = false;
+  toastEl.textContent = message; toastEl.hidden = false;
   // Tampilkan di dalam dialog yang terbuka agar tidak tertutup.
-  ($("dialog[open]") || document.body).append(el);
+  (document.querySelector("dialog[open]") || document.body).append(toastEl);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.hidden = true, 3500);
+  toastTimer = setTimeout(() => toastEl.hidden = true, 3500);
 }
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -1252,7 +1311,7 @@ const baseCell = cellValue;
 cellValue = (def, f, r) => {
   const v = r.data[f.key];
   if (def.key === "vendor" && f.key === "wa" && v) return waLink(v);
-  if (def.key === "vendor" && f.key === "rating" && v) return "★".repeat(num(v)) + "☆".repeat(Math.max(0, 5 - num(v)));
+  if (def.key === "vendor" && f.key === "rekening" && v) return h("span", {}, v + " ", h("button", { class: "pill", onclick: () => navigator.clipboard?.writeText(String(v)).then(() => toast("Rekening disalin"), () => toast("Gagal menyalin")) }, "Salin"));
   const cell = baseCell(def, f, r), left = daysUntil(v);
   if (def.key === "jadwal" && f.key === "jatuhTempo" && !isDone(def, r) && left !== null && left <= 7)
     return h("span", {}, cell, h("span", { class: "badge" }, left < 0 ? "Lewat" : "≤7 hari"));
@@ -1387,36 +1446,44 @@ function feedItems() {
     return itemsOf(key).filter(r => !isDone(def, r) && dueOf(def, r)).map(r => ({ def, r, due: dueOf(def, r), auto: !r.data[def.roles.date] }));
   };
   const rank = x => x.auto && daysUntil(x.due) < 0 ? 1 : 0;
-  return [...make("jadwal"), ...make("checklist")].sort((a, b) => rank(a) - rank(b) || a.due.localeCompare(b.due)).slice(0, 5);
+  return [...make("jadwal"), ...make("checklist")].sort((a, b) => rank(a) - rank(b) || a.due.localeCompare(b.due)).slice(0, 15);
 }
 function feedRow({ def, r, due, auto }) {
   const left = daysUntil(due), pay = def.key === "jadwal";
   const title = pay ? `${r.data.termin} ${r.data.vendor}` : r.data.tugas;
-  const when = left < 0 ? (auto ? "Perlu dikejar" : `Lewat ${-left} hr`) : left === 0 ? "Hari ini" : `${left} hr`;
+  const when = left < 0 ? (auto ? "Kejar" : `Lewat ${-left} hr`) : left === 0 ? "Hari ini" : `${left} hr`;
   return h("div", { class: "feed" }, tickButton(def, r),
     h("button", { onclick: () => openForm(def.key, r.id) }, title, h("br"), h("span", { class: "small muted" }, pay ? rupiah(r.data.jumlah) : fmtDate(due))),
     h("span", { class: pay && left <= 7 ? "badge" : "small " + (left < 0 ? "late" : "muted") }, when));
 }
-function tile(label, pct, page) {
-  return h("button", { class: "tile", onclick: () => go(page) }, h("span", { class: "small muted" }, label), h("b", {}, pct + "%"), bar(pct));
+function donut(label, pct, detail, page) {
+  return h("button", { class: "stat", onclick: () => go(page) },
+    h("span", { class: "donut" + (pct > 100 ? " over" : ""), style: `--p:${Math.min(100, pct)}` }, h("b", {}, pct + "%")),
+    h("span", {}, label), h("span", { class: "small muted" }, detail));
+}
+function shortcut(page) {
+  const [id, label, ic] = pages().find(p => p[0] === page);
+  return h("button", { onclick: () => go(id) }, icon(ic), h("span", {}, label));
 }
 renderHome = () => {
   const info = meta().info, left = daysUntil(info.tanggal), tasks = itemsOf("checklist"), check = moduleDef("checklist");
+  const done = tasks.filter(r => isDone(check, r)).length, guests = itemsOf("tamu");
   const plan = sumOf(itemsOf("anggaran"), "anggaran"), real = sumOf(itemsOf("pengeluaran")), saving = savingStats();
-  const passed = left === null ? 0 : Math.max(0, Math.min(100, 100 - left / 365 * 100));
-  const feed = feedItems();
+  const invited = headCount(guests), coming = headCount(guests.filter(isAttending)), feed = feedItems();
   $("#view").replaceChildren(
     h("section", { class: "cover" },
-      h("div", { class: "ring", style: `--p:${passed}` }, h("div", {}, h("b", {}, left === null ? "?" : Math.abs(left)), h("div", { class: "small" }, left < 0 ? "hari lalu" : "hari lagi"))),
-      h("div", { style: "min-width:0" }, h("h1", {}, [info.nama1, info.nama2].filter(Boolean).join(" & ") || "Pernikahan kami"),
-        h("p", {}, fmtDate(info.tanggal)), h("p", {}, info.lokasi || ""),
-        left === null ? h("button", { onclick: () => go("settings") }, "Isi tanggal") : "")),
-    h("div", { class: "tiles" },
-      tile("Tugas", percent(tasks.filter(r => isDone(check, r)).length, tasks.length), "checklist"),
-      tile("Anggaran", percent(real, plan), "anggaran"),
-      tile("Tabungan", saving.pct, "tabungan")),
+      h("div", { style: "min-width:0;flex:1" }, h("h1", {}, [info.nama1, info.nama2].filter(Boolean).join(" & ") || "Pernikahan kami"),
+        h("p", {}, [fmtDate(info.tanggal), info.lokasi].filter(Boolean).join(", ")),
+        left === null ? h("button", { onclick: () => go("settings") }, "Isi tanggal") : ""),
+      left === null ? "" : h("div", { class: "count" }, h("b", {}, Math.abs(left)), h("span", {}, left < 0 ? "hari lalu" : "hari lagi"))),
+    h("nav", { class: "shortcuts", "aria-label": "Pintasan" }, ["checklist", "tamu", "anggaran", "pengeluaran", "vendor", "meja", "rundown", "dokumen"].map(shortcut)),
+    h("div", { class: "stats4" },
+      donut("Tugas", percent(done, tasks.length), `${done}/${tasks.length}`, "checklist"),
+      donut("Anggaran", percent(real, plan), rupiah(real), "anggaran"),
+      donut("Tabungan", saving.pct, rupiah(saving.saved), "tabungan"),
+      donut("Tamu hadir", percent(coming, invited), `${coming}/${invited}`, "tamu")),
     plan && real > plan ? h("button", { class: "budget late", onclick: () => go("anggaran") }, `⚠ Lebih ${rupiah(real - plan)} dari anggaran`) : "",
-    h("section", { class: "panel" }, h("h2", {}, "Berikutnya"), feed.length ? feed.map(feedRow) : h("p", { class: "muted" }, "Semua aman ✨")));
+    h("section", { class: "panel" }, h("h2", {}, "Berikutnya"), h("div", { class: "scroll" }, feed.length ? feed.map(feedRow) : h("p", { class: "muted" }, "Semua aman ✨"))));
 };
 
 // ---- Sisipkan tab dan ringkasan setiap kali halaman digambar ----
@@ -1435,7 +1502,7 @@ render = () => {
 
 // == SECTION: MODUL TAMU & ACARA == (butuh tambahan Tahap 2)
 Object.assign(ICONS, { table: "M3 9h18M5 9v11M19 9v11M7 4h10l4 5H3z", gift: "M4 11v9h16v-9M3 7h18v4H3zM12 7v13M12 7C8 7 7 3 10 3s2 4 2 4 0-4 2-4 2 4-2 4z" });
-MORE_PAGES.unshift("tamu", "meja", "seserahan");
+MORE_PAGES.unshift("tamu", "meja");
 
 const optionAt = (key, field, i) => fieldOf(moduleDef(key), field).options[i];
 const headCount = list => list.reduce((a, r) => a + num(r.data.jumlah), 0);
@@ -1586,7 +1653,7 @@ function importGuests(rows, mapping) {
   toast(`${added} tamu diimport, ${rows.length - added} dilewati (kosong/duplikat).`);
 }
 
-// ---- Rekap tamu dan seserahan ----
+// ---- Rekap tamu dan progres checklist ----
 function guestSummary() {
   const def = moduleDef("tamu"), all = itemsOf("tamu"), ui = uiOf("tamu");
   const file = h("input", { type: "file", accept: ".csv,.xlsx,.xls", hidden: true, onchange: e => { const f = e.target.files[0]; e.target.value = ""; if (f) startImport(f); } });
@@ -1600,37 +1667,90 @@ function guestSummary() {
     h("div", { class: "stats" }, cards),
     h("div", { class: "chips" }, h("button", { onclick: () => file.click() }, "Import Excel/CSV"), h("button", { onclick: openTemplate }, "Pesan WA"), file));
 }
-function giftSummary() {
-  const def = moduleDef("seserahan"), list = itemsOf("seserahan"), bought = list.filter(r => isDone(def, r));
-  return h("section", { class: "panel x-extra" },
-    h("div", { class: "split" }, h("b", {}, `${bought.length}/${list.length} dibeli`), h("span", {}, `${rupiah(sumOf(bought, "anggaran"))} / ${rupiah(sumOf(list, "anggaran"))}`)),
-    bar(percent(bought.length, list.length)));
+function checklistSummary() {
+  const def = moduleDef("checklist"), all = itemsOf("checklist"), ui = uiOf("checklist");
+  const done = list => list.filter(r => isDone(def, r)).length, total = percent(done(all), all.length);
+  const columns = fieldOf(def, "periode").options.map(period => {
+    const list = all.filter(r => r.data.periode === period), pct = percent(done(list), list.length);
+    return h("button", { "aria-pressed": String(ui.filters.periode === period), "aria-label": `${period}: ${done(list)} dari ${list.length} selesai`,
+      onclick: () => { ui.filters.periode = ui.filters.periode === period ? "" : period; ui.open = true; render(); } },
+      h("span", { class: "small" }, `${done(list)}/${list.length}`), h("span", { class: "col" }, h("i", { style: `height:${pct}%` })), h("span", { class: "small muted" }, period.replace(" bulan", " bln").replace(" minggu", " mgg")));
+  });
+  return h("section", { class: "panel x-extra progress" },
+    h("span", { class: "donut", style: `--p:${total}` }, h("b", {}, total + "%")),
+    h("div", { class: "cols" }, columns));
 }
 
-// ---- Meja ----
+// ---- Meja: denah interaktif ----
+let arranging = false;
+const sortedTables = () => itemsOf("meja").sort((a, b) => a.data.nama.localeCompare(b.data.nama, "id", { numeric: true }));
+const spotOf = (table, i) => ({ x: table.data.x ?? 14 + (i % 4) * 24, y: table.data.y ?? 26 + Math.floor(i / 4) * 22 });
+const unseated = () => {
+  const names = new Set(itemsOf("meja").map(t => t.data.nama));
+  return itemsOf("tamu").filter(r => !names.has(r.data.meja) && r.data.rsvp !== optionAt("tamu", "rsvp", 2)).sort((a, b) => a.data.nama.localeCompare(b.data.nama));
+};
 function assignGuest(id, table) {
   putRecord(id, "tamu", { ...state.records[id].data, meja: table });
 }
-function tableCard(table, free) {
-  const name = table.data.nama, seated = itemsOf("tamu").filter(r => r.data.meja === name), used = headCount(seatsAt(name)), cap = num(table.data.kapasitas);
-  const pick = h("select", { "aria-label": "Tambah tamu ke " + name, onchange: e => { const id = e.target.value; e.target.blur(); if (id) assignGuest(id, name); } },
-    h("option", { value: "" }, "+ Tambah tamu"), free.map(r => h("option", { value: r.id }, `${r.data.nama} (${num(r.data.jumlah)})`)));
-  return h("article", { class: "card" },
-    h("div", { class: "split" }, h("h3", {}, name), h("b", { class: used >= cap ? "late" : "" }, `${used}/${cap}`)),
-    bar(percent(used, cap)),
-    used >= cap ? h("p", { class: "late small" }, used > cap ? "⚠ Melebihi kapasitas" : "Meja penuh") : "",
-    h("div", { class: "chips" }, seated.map(r => h("button", { class: "pill", "aria-label": `Keluarkan ${r.data.nama}`, onclick: () => assignGuest(r.id, "") }, `${r.data.nama} (${num(r.data.jumlah)}) ✕`))),
-    h("div", { class: "opt" }, pick, h("button", { onclick: () => openForm("meja", table.id) }, "Edit")),
-    h("button", { class: "danger", onclick: () => confirmDelete(moduleDef("meja"), table) }, "Hapus meja"));
+function openTable(id) {
+  const table = state.records[id];
+  if (!table || table.deleted) return;
+  const name = table.data.nama, cap = num(table.data.kapasitas), used = headCount(seatsAt(name)), dlg = $("#dlg");
+  const pick = h("select", { "aria-label": "Tambah tamu", onchange: e => { if (e.target.value) { assignGuest(e.target.value, name); openTable(id); } } },
+    h("option", { value: "" }, "+ Tambah tamu"), unseated().map(r => h("option", { value: r.id }, `${r.data.nama} (${num(r.data.jumlah)})`)));
+  dlg.replaceChildren(
+    h("div", { class: "split" }, h("h2", {}, name), h("b", { class: used >= cap ? "late" : "" }, `${used}/${cap}`)), bar(percent(used, cap)),
+    h("div", {}, itemsOf("tamu").filter(r => r.data.meja === name).map(r => h("div", { class: "contact" }, h("div", {}, `${r.data.nama} (${num(r.data.jumlah)})`),
+      h("button", { "aria-label": "Keluarkan " + r.data.nama, onclick: () => { assignGuest(r.id, ""); openTable(id); } }, "✕")))),
+    pick,
+    h("div", { class: "actions" },
+      h("button", { class: "danger", onclick: async () => { await confirmDelete(moduleDef("meja"), table); if (state.records[id].deleted) dlg.close(); } }, "Hapus"),
+      h("button", { onclick: () => { dlg.close(); openForm("meja", id); } }, "Edit"),
+      h("button", { class: "primary", onclick: () => dlg.close() }, "Selesai")));
+  if (!dlg.open) dlg.showModal();
+}
+function dragTable(event, node, id, stage) {
+  event.preventDefault();
+  let spot = null;
+  dragging = true;
+  const clamp = v => Math.round(Math.min(92, Math.max(8, v)) * 10) / 10;
+  const move = e => {
+    const box = stage.getBoundingClientRect();
+    spot = { x: clamp((e.clientX - box.left) / box.width * 100), y: clamp((e.clientY - box.top) / box.height * 100) };
+    node.style.left = spot.x + "%"; node.style.top = spot.y + "%";
+  };
+  const end = () => {
+    window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end); window.removeEventListener("pointercancel", end);
+    dragging = false;
+    if (spot) putRecord(id, "meja", { ...state.records[id].data, ...spot });
+  };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+}
+function tableNode(table, i, stage) {
+  const name = table.data.nama, used = headCount(seatsAt(name)), cap = num(table.data.kapasitas), { x, y } = spotOf(table, i);
+  const node = h("button", { class: "table" + (used >= cap ? " full" : "") + (arranging ? " move" : ""), style: `left:${x}%;top:${y}%`, "data-id": table.id, "aria-label": `${name}, terisi ${used} dari ${cap}`,
+    onpointerdown: e => arranging && dragTable(e, node, table.id, stage), onclick: () => !arranging && openTable(table.id) },
+    h("b", {}, name.replace(/^meja\s*/i, "")), h("span", {}, `${used}/${cap}`));
+  return node;
+}
+function findGuest(text) {
+  const q = text.trim().toLowerCase();
+  const hits = new Set(q ? itemsOf("tamu").filter(r => r.data.nama.toLowerCase().includes(q)).map(r => r.data.meja) : []);
+  $$("#view [data-id]").forEach(el => el.classList.toggle("hit", hits.has(state.records[el.dataset.id].data.nama)));
 }
 function renderTables() {
-  const tables = itemsOf("meja").sort((a, b) => a.data.nama.localeCompare(b.data.nama, "id", { numeric: true }));
-  const names = new Set(tables.map(t => t.data.nama));
-  const free = itemsOf("tamu").filter(r => !names.has(r.data.meja) && r.data.rsvp !== optionAt("tamu", "rsvp", 2)).sort((a, b) => a.data.nama.localeCompare(b.data.nama));
+  const tables = sortedTables(), stage = h("div", { class: "stage" }, h("div", { class: "aisle" }, "Pelaminan"));
+  stage.append(...tables.map((t, i) => tableNode(t, i, stage)));
+  const names = t => itemsOf("tamu").filter(r => r.data.meja === t.data.nama).map(r => r.data.nama).join(", ") || "Kosong";
   $("#view").replaceChildren(
-    h("div", { class: "head" }, h("h1", {}, "Meja"), addButton("Tambah meja", () => openForm("meja"))),
-    h("p", { class: "muted" }, `${headCount(free)} orang belum dapat meja`),
-    h("div", { id: "results", class: "grid" }, tables.length ? tables.map(t => tableCard(t, free)) : h("p", { class: "panel empty" }, "Belum ada meja.")));
+    h("div", { class: "head" }, h("h1", {}, "Meja"), h("div", { class: "row" },
+      h("button", { class: arranging ? "primary" : "", "aria-pressed": String(arranging), onclick: () => { arranging = !arranging; render(); } }, arranging ? "Kunci denah" : "Atur posisi"),
+      addButton("Tambah", () => openForm("meja")))),
+    h("input", { type: "search", "aria-label": "Cari tamu di denah", placeholder: "Cari nama tamu di denah", oninput: e => findGuest(e.target.value) }),
+    stage,
+    h("p", { class: "muted small" }, `${headCount(unseated())} orang belum dapat meja`),
+    h("div", { id: "results", class: "setlist panel" }, tables.length ? tables.map(t => h("button", { class: "setrow", "data-id": t.id, onclick: () => openTable(t.id) }, h("span", {}, h("b", {}, t.data.nama), h("span", { class: "small muted" }, names(t))), h("span", {}, "›")))
+      : h("p", { class: "muted" }, "Belum ada meja.")));
 }
 const g3RenderModule = renderModule;
 renderModule = key => key === "meja" ? renderTables() : g3RenderModule(key);
@@ -1639,7 +1759,7 @@ const g3Render = render;
 render = () => {
   g3Render();
   if (!state.started) return;
-  const extra = state.view === "tamu" ? guestSummary() : state.view === "seserahan" ? giftSummary() : null;
+  const extra = state.view === "tamu" ? guestSummary() : state.view === "checklist" ? checklistSummary() : null;
   if (extra) $("#view .head")?.after(extra);
   const seg = $("#view .seg"), active = seg && $("[aria-current=page]", seg);
   if (active) seg.scrollLeft = active.offsetLeft - seg.offsetLeft - 40;
@@ -1755,11 +1875,12 @@ function chipFilter(options, current, pick) {
   }));
 }
 function rundownRow(r) {
-  const d = r.data, info = [d.lokasi, personName(d.pic) && "PIC: " + personName(d.pic), d.vendor].filter(Boolean).join(", ");
+  const d = r.data, info = [d.lokasi, d.vendor && "PIC: " + d.vendor].filter(Boolean).join(", ");
   return h("li", {}, h("time", {}, d.mulai, d.selesai ? h("div", { class: "small muted" }, d.selesai) : ""),
     h("div", {}, h("b", {}, d.kegiatan), h("div", { class: "small muted" }, info)),
     h("div", { class: "row no-print" }, h("button", { onclick: () => openForm("rundown", r.id) }, "Edit"), h("button", { class: "danger", "aria-label": "Hapus " + d.kegiatan, onclick: () => confirmDelete(moduleDef("rundown"), r) }, "✕")));
 }
+
 function renderRundown() {
   const ui = uiOf("rundown"), events = fieldOf(moduleDef("rundown"), "acara").options, all = rundownSorted();
   const shown = ui.event ? [ui.event] : [...events, ...new Set(all.map(r => r.data.acara).filter(a => !events.includes(a)))];
