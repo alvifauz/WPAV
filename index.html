@@ -96,6 +96,70 @@ details{margin-bottom:10px}summary{min-height:44px;display:flex;align-items:cent
  .grid .wide{grid-column:1/-1}
 }
 @media(min-width:1024px){.cards{display:none}.tablewrap{display:block}}
+/* == SECTION: UI TAHAP 2 == */
+.panel,.card,.tablewrap{border:0;box-shadow:0 1px 2px rgba(20,60,45,.08),0 8px 24px -16px rgba(20,60,45,.35)}
+button{border-radius:999px;transition:transform .12s,background-color .2s}
+button:active{transform:scale(.96)}
+.seg{display:flex;gap:4px;overflow-x:auto;background:var(--sunk);border-radius:999px;padding:4px;margin:4px 0 12px}
+.seg button{flex:1 0 auto;padding:8px 12px;border:0;background:none;white-space:nowrap}
+.seg button[aria-current=page]{background:var(--surface);color:var(--sirih);font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;font-size:2rem;line-height:1;z-index:4}
+.cover{display:flex;align-items:center;gap:16px;background:#1f5c48;color:#f6fbf8;border-radius:28px;padding:18px;margin-bottom:12px}
+.cover h1{font-size:1.4rem;overflow-wrap:anywhere}.cover p{margin:2px 0;opacity:.85}
+.cover button{background:#f6fbf8;color:#1c2a24}
+.ring{--p:0;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#1f5c48 80%,transparent 82%),conic-gradient(#e0bd6a calc(var(--p)*1%),#ffffff33 0)}
+.ring b{font:600 2rem/1 var(--serif)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tile{border:0;border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;gap:6px;text-align:left;box-shadow:0 8px 24px -16px rgba(20,60,45,.5)}
+.tile b{font:600 1.5rem/1 var(--serif)}
+.bar{display:block;height:8px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sirih);border-radius:9px;animation:fill .5s ease-out}
+.bar.over i{background:var(--mawar)}
+@keyframes fill{from{width:0}}
+.feed{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.feed>button:nth-child(2){border:0;background:none;border-radius:8px;text-align:left;padding:4px 0;overflow-wrap:anywhere}
+.badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--mawar);color:var(--surface);font-size:.72rem;font-weight:700;white-space:nowrap}
+.budget{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:14px;margin-bottom:8px;box-shadow:0 8px 24px -18px rgba(20,60,45,.5)}
+.split{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.x-extra{margin-bottom:12px}
+@media(min-width:768px){.fab{bottom:24px}.seg{max-width:640px}.budgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* == SECTION: UI TAHAP 3 == */
+.pill{min-height:44px;padding:4px 14px;font-size:.85rem}
+.pill.on{background:var(--sirih);border-color:var(--sirih);color:var(--on-sirih)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats button{border-radius:16px;text-align:left;padding:10px;min-width:0}
+.stats b{display:block;font:600 1.4rem/1.2 var(--serif)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:center;margin:6px 0}
+/* == SECTION: UI TAHAP 4 == */
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.menu button{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:20px;padding:16px 4px;font-size:.85rem}
+.menu svg{width:28px;height:28px;fill:none;stroke:var(--sirih);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.back{margin-bottom:8px}
+.find svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;display:block;margin:auto}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:0 0 14px;border-left:2px solid var(--line);margin-left:6px;padding-left:12px;break-inside:avoid}
+.timeline time{font-weight:700;font-variant-numeric:tabular-nums}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.contact>div:first-child{min-width:0;overflow-wrap:anywhere}
+a.call{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;background:var(--sirih);color:var(--on-sirih);text-decoration:none;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gallery article{padding:6px}
+.gallery img,.preview{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.preview{max-width:180px;margin:8px 0}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.song.drag{opacity:.55;outline:2px dashed var(--emas)}
+.grip{touch-action:none;cursor:grab;font-size:1.3rem;user-select:none;-webkit-user-select:none}
+@media print{
+  :root,:root[data-theme=dark]{color-scheme:light;--bg:#fff;--surface:#fff;--sunk:#fff;--ink:#000;--muted:#444;--line:#bbb;--sirih:#000}
+  aside,header,nav,.fab,.seg,.back,.chips,#toast,.no-print,#view button{display:none!important}
+  #app{display:block}
+  main{padding:0;max-width:none}
+  .panel{box-shadow:none;padding:0;margin-bottom:16px}
+  .timeline li{grid-template-columns:110px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -177,6 +241,113 @@ const CONFIG = {
     }
   }
 };
+// == SECTION: CONFIG TAHAP 2 ==
+const BUDGET_CATS = ["Venue & Katering", "Busana & Rias", "Dekorasi", "Dokumentasi", "Undangan & Souvenir", "Adat & Acara", "Cincin & Mahar", "Dokumen", "Lainnya"];
+Object.assign(CONFIG.modules, {
+  anggaran: { label: "Anggaran", item: "anggaran", icon: "wallet", titleField: "kategori", fields: [
+    { key: "kategori", label: "Kategori", type: "select", required: true, col: true, options: BUDGET_CATS },
+    { key: "anggaran", label: "Anggaran", type: "currency", required: true, col: true },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] },
+  pengeluaran: { label: "Pengeluaran", item: "pengeluaran", icon: "receipt", titleField: "item", roles: { date: "tanggal" }, fields: [
+    { key: "tanggal", label: "Tanggal", type: "date", required: true, col: true },
+    { key: "item", label: "Item", type: "text", required: true, col: true },
+    { key: "kategori", label: "Kategori", type: "select", required: true, col: true, options: BUDGET_CATS },
+    { key: "vendor", label: "Vendor", type: "select", col: true, options: [] },
+    { key: "jumlah", label: "Jumlah", type: "currency", required: true, col: true },
+    { key: "dibayarOleh", label: "Dibayar oleh", type: "person", col: true },
+    { key: "metode", label: "Metode", type: "select", col: true, options: ["Transfer", "Tunai", "QRIS", "Debit", "Kartu kredit"] },
+    { key: "bukti", label: "Bukti", type: "url" },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] },
+  vendor: { label: "Vendor", item: "vendor", icon: "shop", titleField: "nama", roles: { status: "status" }, doneValue: "Lunas", fields: [
+    { key: "nama", label: "Nama", type: "text", required: true, col: true },
+    { key: "kategori", label: "Kategori", type: "select", col: true, options: BUDGET_CATS },
+    { key: "wa", label: "Kontak / WA", type: "phone", col: true },
+    { key: "status", label: "Status", type: "select", col: true, options: ["Survei", "Nego", "Deal", "Lunas"] },
+    { key: "harga", label: "Harga kontrak", type: "currency", col: true },
+    { key: "kontrak", label: "Kontrak", type: "url" },
+    { key: "rating", label: "Rating", type: "select", col: true, options: ["1", "2", "3", "4", "5"] },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] },
+  jadwal: { label: "Jadwal Bayar", item: "jadwal", icon: "clock", titleField: "vendor", roles: { date: "jatuhTempo", status: "status" }, doneValue: "Lunas", fields: [
+    { key: "vendor", label: "Vendor", type: "select", required: true, col: true, options: [] },
+    { key: "termin", label: "Termin", type: "select", required: true, col: true, options: ["DP", "Termin", "Pelunasan"] },
+    { key: "jumlah", label: "Jumlah", type: "currency", required: true, col: true },
+    { key: "jatuhTempo", label: "Jatuh tempo", type: "date", required: true, col: true },
+    { key: "status", label: "Status", type: "select", col: true, options: ["Belum", "Lunas"] }
+  ] },
+  tabungan: { label: "Tabungan", item: "setoran", icon: "piggy", titleField: "keterangan", roles: { date: "tanggal" }, fields: [
+    { key: "keterangan", label: "Keterangan", type: "text", required: true, col: true },
+    { key: "tanggal", label: "Tanggal", type: "date", required: true, col: true },
+    { key: "oleh", label: "Oleh", type: "person", required: true, col: true },
+    { key: "jumlah", label: "Jumlah", type: "currency", required: true, col: true }
+  ] }
+});
+
+// == SECTION: CONFIG TAHAP 3 ==
+Object.assign(CONFIG.modules, {
+  tamu: { label: "Tamu", item: "tamu", icon: "people", titleField: "nama", fields: [
+    { key: "nama", label: "Nama", type: "text", required: true, col: true },
+    { key: "sisi", label: "Sisi", type: "select", required: true, col: true, options: ["Pria", "Wanita", "Bersama"] },
+    { key: "grup", label: "Grup", type: "select", col: true, options: ["Keluarga", "Teman", "Kantor", "Tetangga", "VIP", "Lainnya"] },
+    { key: "jumlah", label: "Jumlah orang", type: "number", required: true, col: true },
+    { key: "kontak", label: "Kontak / WA", type: "phone", col: true },
+    { key: "alamat", label: "Alamat", type: "notes" },
+    { key: "undangan", label: "Undangan", type: "select", col: true, options: ["Fisik", "Digital"] },
+    { key: "kirim", label: "Status kirim", type: "select", col: true, options: ["Belum", "Terkirim"] },
+    { key: "rsvp", label: "RSVP", type: "select", col: true, options: ["Belum", "Hadir", "Tidak hadir"] },
+    { key: "meja", label: "Meja", type: "select", col: true, options: [] },
+    { key: "angpao", label: "Angpao", type: "currency" },
+    { key: "hadiah", label: "Hadiah", type: "text" },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] },
+  meja: { label: "Meja", item: "meja", icon: "table", titleField: "nama", fields: [
+    { key: "nama", label: "Nama meja", type: "text", required: true, col: true },
+    { key: "kapasitas", label: "Kapasitas", type: "number", required: true, col: true },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] },
+  seserahan: { label: "Seserahan", item: "seserahan", icon: "gift", titleField: "item", roles: { status: "status" }, doneValue: "Dibeli", fields: [
+    { key: "item", label: "Item", type: "text", required: true, col: true },
+    { key: "jumlah", label: "Jumlah", type: "number", required: true, col: true },
+    { key: "anggaran", label: "Anggaran", type: "currency", col: true },
+    { key: "status", label: "Status beli", type: "select", col: true, options: ["Belum", "Dibeli"] },
+    { key: "pic", label: "PIC", type: "person", col: true }
+  ] }
+});
+
+// == SECTION: CONFIG TAHAP 4 ==
+Object.assign(CONFIG.modules, {
+  rundown: { label: "Rundown", item: "kegiatan", icon: "timeline", titleField: "kegiatan", fields: [
+    { key: "acara", label: "Acara", type: "select", required: true, col: true, options: ["Siraman", "Akad / Pemberkatan", "Resepsi", "Lainnya"] },
+    { key: "mulai", label: "Jam mulai", type: "text", required: true, col: true },
+    { key: "selesai", label: "Jam selesai", type: "text", col: true },
+    { key: "kegiatan", label: "Kegiatan", type: "text", required: true, col: true },
+    { key: "lokasi", label: "Lokasi", type: "text", col: true },
+    { key: "pic", label: "PIC", type: "person", col: true },
+    { key: "vendor", label: "Vendor terkait", type: "select", col: true, options: [] }
+  ] },
+  musik: { label: "Musik", item: "lagu", icon: "music", titleField: "judul", fields: [
+    { key: "judul", label: "Judul", type: "text", required: true, col: true },
+    { key: "artis", label: "Artis", type: "text", col: true },
+    { key: "momen", label: "Momen", type: "select", col: true, options: ["Masuk pengantin", "Akad", "Sungkeman", "Makan", "Foto bersama", "Penutup"] },
+    { key: "link", label: "Link", type: "url", col: true }
+  ] },
+  moodboard: { label: "Moodboard", item: "foto", icon: "image", titleField: "catatan", fields: [
+    { key: "gambar", label: "Gambar", type: "text", required: true },
+    { key: "tag", label: "Tag", type: "multiselect", options: ["Dekorasi", "Busana", "Makeup", "Venue", "Bunga", "Souvenir", "Lainnya"] },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] },
+  dokumen: { label: "Dokumen", item: "dokumen", icon: "doc", titleField: "nama", roles: { date: "tenggat", status: "status" }, doneValue: "Selesai", fields: [
+    { key: "nama", label: "Nama dokumen", type: "text", required: true, col: true },
+    { key: "pemilik", label: "Pemilik", type: "select", required: true, col: true, options: ["Pria", "Wanita"] },
+    { key: "status", label: "Status", type: "select", col: true, options: ["Belum", "Diproses", "Selesai"] },
+    { key: "tenggat", label: "Tenggat", type: "date", col: true },
+    { key: "link", label: "File (Google Drive)", type: "url", col: true },
+    { key: "catatan", label: "Catatan", type: "notes" }
+  ] }
+});
+
 const FIELD_TYPES = { text: "Teks", number: "Angka", currency: "Rupiah", date: "Tanggal", select: "Pilihan", multiselect: "Pilihan ganda", checkbox: "Centang", url: "Tautan", phone: "Telepon", notes: "Catatan panjang", person: "Orang" };
 
 // [periode, kategori, tugas, prioritas, catatan]
@@ -1003,6 +1174,761 @@ window.addEventListener("storage", e => { if (e.key === KEY && state.started) { 
 setTheme(store.get("wp_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 // Tunggu script CDN (defer) sebelum menggambar grafik.
 window.addEventListener("load", () => state.view === "home" && render());
+// == SECTION: MODUL KEUANGAN ==
+// Membungkus fungsi lama (tanpa mengubah isi ENGINE, STORAGE, AUTH).
+Object.assign(ICONS, {
+  wallet: "M3 7h16v13H3zM3 7l12-4v4M16 13h3", receipt: "M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6",
+  shop: "M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5", clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
+  piggy: "M4 12c0-4 3-6 8-6s8 2 8 6-2 5-3 6v2h-3v-1h-4v1H7v-2c-2-1-3-3-3-6zM10 10h4", more: "M5 12h.01M12 12h.01M19 12h.01"
+});
+const MONEY_PAGES = ["anggaran", "pengeluaran", "jadwal", "tabungan"];
+const MORE_PAGES = ["orang", "data", "settings"];
+const sumOf = (list, key = "jumlah") => list.reduce((a, r) => a + num(r.data[key]), 0);
+const percent = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
+const bar = pct => h("span", { class: "bar" + (pct > 100 ? " over" : "") }, h("i", { style: `width:${Math.min(100, Math.max(0, pct))}%` }));
+const addButton = (label, onclick) => h("button", { class: "primary", onclick }, label);
+
+// ---- Opsi bersama: kategori mengikuti Anggaran, daftar vendor mengikuti modul Vendor ----
+const baseModuleDef = moduleDef;
+moduleDef = key => {
+  const def = baseModuleDef(key);
+  const swap = (field, options) => def.fields = def.fields.map(f => f.key === field ? { ...f, options } : f);
+  if (["pengeluaran", "vendor"].includes(key)) swap("kategori", fieldOf(baseModuleDef("anggaran"), "kategori").options);
+  if (["pengeluaran", "jadwal"].includes(key)) swap("vendor", [...new Set(itemsOf("vendor").map(v => v.data.nama))]);
+  return def;
+};
+const baseOptionEditor = optionEditor;
+optionEditor = (def, f) => f.key === "vendor" || (f.key === "kategori" && ["pengeluaran", "vendor"].includes(def.key))
+  ? h("p", { class: "small muted" }, f.key === "vendor" ? "Diambil dari modul Vendor." : "Diatur di modul Anggaran.")
+  : baseOptionEditor(def, f);
+const baseRenameOption = renameOption;
+renameOption = (def, f, old, input) => {
+  const next = input.value.trim();
+  if (def.key === "anggaran" && f.key === "kategori" && next && !f.options.includes(next))
+    for (const r of [...itemsOf("pengeluaran"), ...itemsOf("vendor")])
+      if (r.data.kategori === old) writeRecord(r.id, r.module, { ...r.data, kategori: next });
+  baseRenameOption(def, f, old, input);
+};
+
+// ---- Nilai awal formulir ----
+const baseDefaults = defaultsFor;
+defaultsFor = def => {
+  const out = baseDefaults(def);
+  if (["pengeluaran", "tabungan"].includes(def.key)) out.tanggal = isoDate(new Date());
+  if (def.key === "tabungan") out.keterangan = "Setoran";
+  return out;
+};
+
+// ---- Otomatisasi: ganti nama vendor, dan termin lunas tercatat sebagai pengeluaran ----
+function syncPayment(id, data) {
+  const expId = "exp-" + id, exp = state.records[expId], exists = exp && !exp.deleted;
+  if (data.status !== moduleDef("jadwal").doneValue) {
+    if (exists) writeRecord(expId, "pengeluaran", exp.data, true);
+    return;
+  }
+  const vendor = itemsOf("vendor").find(v => v.data.nama === data.vendor);
+  writeRecord(expId, "pengeluaran", {
+    tanggal: isoDate(new Date()), dibayarOleh: "", metode: "Transfer", bukti: "", catatan: "Dari Jadwal Bayar",
+    ...(exists ? exp.data : {}),
+    item: `${data.termin} ${data.vendor}`, vendor: data.vendor, kategori: vendor?.data.kategori || "Lainnya", jumlah: data.jumlah
+  });
+}
+const basePutRecord = putRecord;
+putRecord = (id, module, data) => {
+  const old = state.records[id]?.data;
+  if (module === "vendor" && old && old.nama !== data.nama)
+    for (const r of [...itemsOf("pengeluaran"), ...itemsOf("jadwal")])
+      if (r.data.vendor === old.nama) writeRecord(r.id, r.module, { ...r.data, vendor: data.nama });
+  if (module === "jadwal") syncPayment(id, data);
+  basePutRecord(id, module, data);
+};
+
+// ---- Tampilan khusus: WA, rating, badge jatuh tempo ----
+function waLink(value) {
+  const digits = String(value).replace(/\D/g, "").replace(/^0/, "62").replace(/^8/, "628");
+  return h("a", { href: "https://wa.me/" + digits, target: "_blank", rel: "noopener" }, "Chat WA");
+}
+const baseCell = cellValue;
+cellValue = (def, f, r) => {
+  const v = r.data[f.key];
+  if (def.key === "vendor" && f.key === "wa" && v) return waLink(v);
+  if (def.key === "vendor" && f.key === "rating" && v) return "★".repeat(num(v)) + "☆".repeat(Math.max(0, 5 - num(v)));
+  const cell = baseCell(def, f, r), left = daysUntil(v);
+  if (def.key === "jadwal" && f.key === "jatuhTempo" && !isDone(def, r) && left !== null && left <= 7)
+    return h("span", {}, cell, h("span", { class: "badge" }, left < 0 ? "Lewat" : "≤7 hari"));
+  return cell;
+};
+
+// ---- Anggaran ----
+function budgetRows() {
+  const plans = itemsOf("anggaran"), spent = itemsOf("pengeluaran");
+  const cats = new Set([...fieldOf(moduleDef("anggaran"), "kategori").options, ...plans.map(r => r.data.kategori), ...spent.map(r => r.data.kategori)]);
+  return [...cats].map(cat => {
+    const mine = plans.filter(r => r.data.kategori === cat);
+    const plan = sumOf(mine, "anggaran"), real = sumOf(spent.filter(r => r.data.kategori === cat));
+    return { cat: cat || "Lainnya", plan, real, records: mine };
+  });
+}
+function openBudget(row) {
+  if (row.records.length) return openForm("anggaran", row.records[0].id);
+  openForm("anggaran");
+  $("#f_kategori").value = row.cat;
+}
+function budgetCard(row) {
+  const pct = percent(row.real, row.plan), diff = row.plan - row.real, over = diff < 0;
+  return h("div", {},
+    h("button", { class: "budget", onclick: () => openBudget(row) },
+      h("span", { class: "split" }, h("b", {}, row.cat), h("span", { class: over ? "late" : "muted" }, row.plan ? pct + "%" : over ? "Tanpa anggaran" : "Atur")),
+      bar(row.plan ? pct : over ? 101 : 0),
+      h("span", { class: "split small" }, h("span", {}, `${rupiah(row.real)} / ${rupiah(row.plan)}`),
+        h("span", { class: over ? "late" : "muted" }, `${over ? "Lebih" : "Sisa"} ${rupiah(Math.abs(diff))}`))),
+    row.records.slice(1).map(r => h("button", { onclick: () => openForm("anggaran", r.id) }, `Duplikat ${rupiah(r.data.anggaran)}`)));
+}
+function renderBudget() {
+  const rows = budgetRows().sort((a, b) => percent(b.real, b.plan || 1) - percent(a.real, a.plan || 1));
+  const plan = rows.reduce((a, r) => a + r.plan, 0), real = rows.reduce((a, r) => a + r.real, 0);
+  const over = rows.filter(r => r.real > r.plan);
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, "Anggaran"), addButton("Tambah", () => openForm("anggaran"))),
+    h("section", { class: "panel x-keep" }, h("div", { class: "split" }, h("b", {}, rupiah(real)), h("span", { class: "muted" }, "dari " + rupiah(plan))), bar(plan ? percent(real, plan) : real ? 101 : 0),
+      over.length ? h("p", { class: "late small" }, "⚠ Melebihi anggaran: " + over.map(r => r.cat).join(", ")) : ""),
+    h("div", { id: "results", class: "budgets", style: "margin-top:10px" }, rows.map(budgetCard)));
+}
+const baseRenderModule = renderModule;
+renderModule = key => key === "anggaran" ? renderBudget() : baseRenderModule(key);
+
+const baseExportRows = exportRows;
+exportRows = key => {
+  if (key !== "anggaran") return baseExportRows(key);
+  const rows = budgetRows().filter(r => r.plan || r.real);
+  return [["Kategori", "Anggaran", "Realisasi", "Selisih", "% terpakai"], ...rows.map(r => [r.cat, r.plan, r.real, r.plan - r.real, r.plan ? percent(r.real, r.plan) : ""])];
+};
+
+// ---- Ringkasan pengeluaran ----
+let spendCharts = [];
+function groupSum(list, labelOf) {
+  const map = new Map();
+  list.forEach(r => map.set(labelOf(r), (map.get(labelOf(r)) || 0) + num(r.data.jumlah)));
+  return [...map].sort((a, b) => b[1] - a[1]);
+}
+function summaryCard(title, entries, onPick) {
+  const canvas = h("canvas", { role: "img", "aria-label": title });
+  const el = h("section", { class: "panel" }, h("h3", {}, title),
+    window.Chart ? h("div", { class: "chart", style: "height:180px" }, canvas) : "",
+    h("div", { class: "chips" }, entries.map(([label, total]) => h("button", { onclick: () => onPick(label) }, `${label} ${rupiah(total)}`))));
+  const draw = () => window.Chart && spendCharts.push(new window.Chart(canvas, {
+    type: "doughnut",
+    data: { labels: entries.map(e => e[0]), datasets: [{ data: entries.map(e => e[1]), borderWidth: 0, backgroundColor: ["#1f5c48", "#c99a2e", "#a63d55", "#5a9e83", "#7b6ba8", "#d9825b", "#4c7fa8", "#8a9a5b", "#999"] }] },
+    options: { maintainAspectRatio: false, cutout: "62%", plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.label}: ${rupiah(c.raw)}` } } } }
+  }));
+  return { el, draw };
+}
+function filterSpend(key, value) {
+  const ui = uiOf("pengeluaran");
+  ui.filters = ui.filters[key] === value ? {} : { [key]: value };
+  ui.open = true;
+  render();
+}
+function spendSummary() {
+  const list = itemsOf("pengeluaran");
+  if (!list.length) return null;
+  const byPayer = summaryCard("Per pembayar", groupSum(list, r => personName(r.data.dibayarOleh) || "Belum diisi"),
+    name => filterSpend("dibayarOleh", itemsOf("orang").find(p => p.data.nama === name)?.id || ""));
+  const byCat = summaryCard("Per kategori", groupSum(list, r => r.data.kategori || "Lainnya"), cat => filterSpend("kategori", cat));
+  return { el: h("div", { class: "grid x-extra" }, byPayer.el, byCat.el), draw: () => { byPayer.draw(); byCat.draw(); } };
+}
+
+// ---- Tabungan ----
+const savingTarget = () => num(state.records._tabungan?.data.target);
+function savingStats() {
+  const target = savingTarget(), saved = sumOf(itemsOf("tabungan")), left = Math.max(0, target - saved);
+  const days = daysUntil(meta().info.tanggal);
+  const months = days === null || days <= 0 ? 0 : Math.ceil(days / 30.44);
+  return { target, saved, left, months, pct: percent(saved, target), monthly: months ? Math.ceil(left / months) : 0 };
+}
+function savingSummary() {
+  const s = savingStats(), input = inputFor({ key: "target", type: "currency" }, savingTarget() || "");
+  const save = () => { putRecord("_tabungan", "_tabungan", { target: readInput({ type: "currency" }, input) }); toast("Target tersimpan"); };
+  const hint = !s.target ? "Isi target dulu" : !s.left ? "Target tercapai 🎉" : s.months ? `${rupiah(s.monthly)} / bulan × ${s.months} bulan` : "Atur tanggal hari H";
+  return { el: h("section", { class: "panel x-extra" },
+    h("div", { class: "split" }, h("h2", {}, s.pct + "%"), h("span", {}, `${rupiah(s.saved)} / ${rupiah(s.target)}`)), bar(s.pct),
+    h("p", {}, h("b", {}, hint)),
+    h("div", { class: "opt" }, input, h("button", { onclick: save }, "Set target"))), draw() {} };
+}
+
+// ---- Navigasi ----
+const baseChrome = renderChrome;
+renderChrome = () => {
+  baseChrome();
+  const tabs = [["home", "Beranda", "home"], ["checklist", moduleDef("checklist").label, "check"], ["anggaran", "Uang", "wallet"], ["vendor", "Vendor", "shop"], ["orang", "Lainnya", "more"]];
+  const group = MONEY_PAGES.includes(state.view) ? "anggaran" : MORE_PAGES.includes(state.view) ? "orang" : state.view;
+  $("nav.bottom").replaceChildren(...tabs.map(([id, label, ic]) => h("button", { "aria-current": group === id ? "page" : false, onclick: () => go(id) }, icon(ic), h("span", {}, label))));
+};
+function segmented() {
+  const set = MONEY_PAGES.includes(state.view) ? MONEY_PAGES : MORE_PAGES.includes(state.view) ? MORE_PAGES : null;
+  if (!set) return null;
+  return h("div", { class: "seg x-extra" }, pages().filter(p => set.includes(p[0])).map(([id, label]) => h("button", { "aria-current": state.view === id ? "page" : false, onclick: () => go(id) }, label)));
+}
+function quickAdd() {
+  const dlg = $("#dlg");
+  const pick = (key, label) => h("button", { onclick: () => { dlg.close(); openForm(key); } }, label);
+  dlg.replaceChildren(h("h2", {}, "Tambah cepat"),
+    h("div", { class: "quick", style: "margin-top:12px" }, pick("pengeluaran", "Pengeluaran"), pick("tabungan", "Setoran"), pick("jadwal", "Jadwal bayar"), pick("checklist", "Tugas"), pick("vendor", "Vendor"), pick("orang", "Orang")),
+    h("div", { class: "actions" }, h("button", { onclick: () => dlg.close() }, "Batal")));
+  dlg.showModal();
+}
+const fab = h("button", { class: "primary fab", "aria-label": "Tambah cepat", onclick: quickAdd }, "+");
+$("#app").append(fab);
+
+// ---- Beranda baru ----
+function feedItems() {
+  const make = key => {
+    const def = moduleDef(key);
+    return itemsOf(key).filter(r => !isDone(def, r) && dueOf(def, r)).map(r => ({ def, r, due: dueOf(def, r), auto: !r.data[def.roles.date] }));
+  };
+  const rank = x => x.auto && daysUntil(x.due) < 0 ? 1 : 0;
+  return [...make("jadwal"), ...make("checklist")].sort((a, b) => rank(a) - rank(b) || a.due.localeCompare(b.due)).slice(0, 5);
+}
+function feedRow({ def, r, due, auto }) {
+  const left = daysUntil(due), pay = def.key === "jadwal";
+  const title = pay ? `${r.data.termin} ${r.data.vendor}` : r.data.tugas;
+  const when = left < 0 ? (auto ? "Perlu dikejar" : `Lewat ${-left} hr`) : left === 0 ? "Hari ini" : `${left} hr`;
+  return h("div", { class: "feed" }, tickButton(def, r),
+    h("button", { onclick: () => openForm(def.key, r.id) }, title, h("br"), h("span", { class: "small muted" }, pay ? rupiah(r.data.jumlah) : fmtDate(due))),
+    h("span", { class: pay && left <= 7 ? "badge" : "small " + (left < 0 ? "late" : "muted") }, when));
+}
+function tile(label, pct, page) {
+  return h("button", { class: "tile", onclick: () => go(page) }, h("span", { class: "small muted" }, label), h("b", {}, pct + "%"), bar(pct));
+}
+renderHome = () => {
+  const info = meta().info, left = daysUntil(info.tanggal), tasks = itemsOf("checklist"), check = moduleDef("checklist");
+  const plan = sumOf(itemsOf("anggaran"), "anggaran"), real = sumOf(itemsOf("pengeluaran")), saving = savingStats();
+  const passed = left === null ? 0 : Math.max(0, Math.min(100, 100 - left / 365 * 100));
+  const feed = feedItems();
+  $("#view").replaceChildren(
+    h("section", { class: "cover" },
+      h("div", { class: "ring", style: `--p:${passed}` }, h("div", {}, h("b", {}, left === null ? "?" : Math.abs(left)), h("div", { class: "small" }, left < 0 ? "hari lalu" : "hari lagi"))),
+      h("div", { style: "min-width:0" }, h("h1", {}, [info.nama1, info.nama2].filter(Boolean).join(" & ") || "Pernikahan kami"),
+        h("p", {}, fmtDate(info.tanggal)), h("p", {}, info.lokasi || ""),
+        left === null ? h("button", { onclick: () => go("settings") }, "Isi tanggal") : "")),
+    h("div", { class: "tiles" },
+      tile("Tugas", percent(tasks.filter(r => isDone(check, r)).length, tasks.length), "checklist"),
+      tile("Anggaran", percent(real, plan), "anggaran"),
+      tile("Tabungan", saving.pct, "tabungan")),
+    plan && real > plan ? h("button", { class: "budget late", onclick: () => go("anggaran") }, `⚠ Lebih ${rupiah(real - plan)} dari anggaran`) : "",
+    h("section", { class: "panel" }, h("h2", {}, "Berikutnya"), feed.length ? feed.map(feedRow) : h("p", { class: "muted" }, "Semua aman ✨")));
+};
+
+// ---- Sisipkan tab dan ringkasan setiap kali halaman digambar ----
+const baseRender = render;
+render = () => {
+  if (!state.started) return;
+  spendCharts.forEach(c => c.destroy()); spendCharts = [];
+  baseRender();
+  $$("#view .x-extra").forEach(el => el.remove());
+  const extra = state.view === "pengeluaran" ? spendSummary() : state.view === "tabungan" ? savingSummary() : null;
+  if (extra) { $("#view .head").after(extra.el); extra.draw(); }
+  const seg = segmented();
+  if (seg) $("#view").prepend(seg);
+  fab.hidden = ["data", "settings"].includes(state.view);
+};
+
+// == SECTION: MODUL TAMU & ACARA == (butuh tambahan Tahap 2)
+Object.assign(ICONS, { table: "M3 9h18M5 9v11M19 9v11M7 4h10l4 5H3z", gift: "M4 11v9h16v-9M3 7h18v4H3zM12 7v13M12 7C8 7 7 3 10 3s2 4 2 4 0-4 2-4 2 4-2 4z" });
+MORE_PAGES.unshift("tamu", "meja", "seserahan");
+
+const optionAt = (key, field, i) => fieldOf(moduleDef(key), field).options[i];
+const headCount = list => list.reduce((a, r) => a + num(r.data.jumlah), 0);
+const isAttending = r => r.data.rsvp === optionAt("tamu", "rsvp", 1);
+const seatsAt = table => itemsOf("tamu").filter(r => r.data.meja === table && r.data.rsvp !== optionAt("tamu", "rsvp", 2));
+
+// ---- Opsi meja mengikuti modul Meja ----
+const g3ModuleDef = moduleDef;
+moduleDef = key => {
+  const def = g3ModuleDef(key);
+  if (key === "tamu") def.fields = def.fields.map(f => f.key === "meja" ? { ...f, options: [...new Set(itemsOf("meja").map(t => t.data.nama))] } : f);
+  return def;
+};
+const g3OptionEditor = optionEditor;
+optionEditor = (def, f) => def.key === "tamu" && f.key === "meja" ? h("p", { class: "small muted" }, "Diambil dari modul Meja.") : g3OptionEditor(def, f);
+
+const g3Defaults = defaultsFor;
+defaultsFor = def => {
+  const out = g3Defaults(def);
+  if (def.key === "tamu") Object.assign(out, { sisi: optionAt("tamu", "sisi", 0), jumlah: 1, undangan: optionAt("tamu", "undangan", 1), kirim: optionAt("tamu", "kirim", 0), rsvp: optionAt("tamu", "rsvp", 0) });
+  if (def.key === "meja") out.kapasitas = 8;
+  if (def.key === "seserahan") out.jumlah = 1;
+  return out;
+};
+const g3FieldError = fieldError;
+fieldError = (f, v) => g3FieldError(f, v) || (["jumlah", "kapasitas"].includes(f.key) && f.type === "number" && v !== "" && !(Number.isInteger(v) && v >= 1) ? `${f.label} minimal 1.` : "");
+
+// ---- Nama meja unik, ganti nama ikut ke tamu, peringatan penuh ----
+function uniqueTableName(id, name) {
+  const taken = new Set(itemsOf("meja").filter(t => t.id !== id).map(t => t.data.nama));
+  let out = name, i = 2;
+  while (taken.has(out)) out = `${name} (${i++})`;
+  return out;
+}
+const g3PutRecord = putRecord;
+putRecord = (id, module, data) => {
+  if (module === "meja") {
+    const old = state.records[id]?.data.nama;
+    data = { ...data, nama: uniqueTableName(id, data.nama) };
+    if (old && old !== data.nama)
+      for (const r of itemsOf("tamu")) if (r.data.meja === old) writeRecord(r.id, r.module, { ...r.data, meja: data.nama });
+  }
+  g3PutRecord(id, module, data);
+  if (module !== "tamu" || !data.meja) return;
+  const table = itemsOf("meja").find(t => t.data.nama === data.meja), used = headCount(seatsAt(data.meja));
+  if (table && used >= num(table.data.kapasitas)) toast(`${data.meja} ${used > num(table.data.kapasitas) ? "melebihi kapasitas" : "sudah penuh"} (${used}/${table.data.kapasitas}).`);
+};
+
+// ---- Template WhatsApp ----
+const DEFAULT_MESSAGE = "Kepada Yth. {nama},\n\nDengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami. Detail undangan:\n{link}\n\nMerupakan kehormatan bagi kami atas kehadiran dan doa restunya. Terima kasih.";
+const waSettings = () => ({ template: DEFAULT_MESSAGE, link: "", ...(state.records._wa?.data || {}) });
+const messageFor = name => { const s = waSettings(); return s.template.replaceAll("{nama}", () => name).replaceAll("{link}", () => s.link); };
+function waNumber(value) {
+  const d = String(value || "").replace(/\D/g, "").replace(/^0/, "62").replace(/^8/, "628");
+  return d.length >= 9 ? d : "";
+}
+function inviteButton(r) {
+  const number = waNumber(r.data.kontak);
+  if (!number) return String(r.data.kontak || "—");
+  return h("a", { href: `https://wa.me/${number}?text=${encodeURIComponent(messageFor(r.data.nama))}`, target: "_blank", rel: "noopener",
+    onclick: () => setTimeout(() => { putRecord(r.id, "tamu", { ...state.records[r.id].data, kirim: optionAt("tamu", "kirim", 1) }); toast("Ditandai terkirim. Ketuk status untuk membatalkan."); }, 300) }, "Kirim undangan");
+}
+function openTemplate() {
+  const dlg = $("#dlg"), s = waSettings();
+  const text = h("textarea", { value: s.template, rows: 8, maxlength: 1500 });
+  const link = h("input", { type: "url", value: s.link, placeholder: "https://…" });
+  const save = () => {
+    const url = link.value.trim();
+    if (url && !safeUrl(url)) return toast("Link harus diawali http:// atau https://");
+    dlg.close();
+    putRecord("_wa", "_wa", { template: text.value.trim() || DEFAULT_MESSAGE, link: url });
+    toast("Pesan tersimpan");
+  };
+  dlg.replaceChildren(h("h2", {}, "Pesan WhatsApp"), h("label", { class: "f" }, "Isi pesan ({nama}, {link})", text), h("label", { class: "f" }, "Link undangan", link),
+    h("div", { class: "actions" }, h("button", { onclick: () => dlg.close() }, "Batal"), h("button", { class: "primary", onclick: save }, "Simpan")));
+  dlg.showModal();
+}
+
+// ---- RSVP dan status kirim: ketuk untuk ganti ----
+function cyclePill(def, f, r) {
+  const i = f.options.indexOf(r.data[f.key]), next = f.options[(i + 1) % f.options.length];
+  return h("button", { class: "pill" + (i === 1 ? " on" : ""), "aria-label": `${f.label}: ${r.data[f.key] || "kosong"}. Ketuk untuk ganti`,
+    onclick: () => putRecord(r.id, "tamu", { ...r.data, [f.key]: next }) }, r.data[f.key] || f.options[0]);
+}
+const g3Cell = cellValue;
+cellValue = (def, f, r) => {
+  if (def.key === "tamu" && ["rsvp", "kirim"].includes(f.key)) return cyclePill(def, f, r);
+  if (def.key === "tamu" && f.key === "kontak") return inviteButton(r);
+  return g3Cell(def, f, r);
+};
+
+// ---- Import tamu dari Excel/CSV ----
+const IMPORT_FIELDS = ["nama", "sisi", "grup", "jumlah", "kontak", "alamat", "undangan", "rsvp"];
+async function readSheet(file) {
+  const X = window.XLSX;
+  const book = /\.csv$/i.test(file.name) ? X.read((await file.text()).replace(/^\ufeff/, ""), { type: "string", raw: true }) : X.read(await file.arrayBuffer(), { type: "array" });
+  return X.utils.sheet_to_json(book.Sheets[book.SheetNames[0]], { header: 1, defval: "" }).filter(row => row.some(c => String(c).trim()));
+}
+async function startImport(file) {
+  if (!window.XLSX) return toast("Library Excel belum termuat. Sambungkan internet lalu muat ulang.");
+  if (file.size > 3e6) return toast("File terlalu besar (maksimal 3 MB).");
+  let rows;
+  try { rows = await readSheet(file); } catch { return toast("File tidak bisa dibaca."); }
+  if (rows.length < 2) return toast("File harus punya baris judul dan minimal satu tamu.");
+  if (rows.length > 2001) return toast("Maksimal 2000 tamu per import.");
+  openMapping(rows[0].map(String), rows.slice(1));
+}
+function openMapping(headers, rows) {
+  const dlg = $("#dlg"), def = moduleDef("tamu");
+  const picks = IMPORT_FIELDS.map(key => {
+    const f = fieldOf(def, key);
+    const guess = headers.findIndex(t => t.toLowerCase().includes(key) || t.toLowerCase().includes(f.label.toLowerCase()));
+    return { f, el: h("select", { value: String(guess) }, h("option", { value: "-1" }, "— lewati —"), headers.map((t, i) => h("option", { value: String(i) }, t || `Kolom ${i + 1}`))) };
+  });
+  const run = () => {
+    if (picks[0].el.value === "-1") return toast("Pilih kolom untuk Nama.");
+    dlg.close();
+    importGuests(rows, picks.map(p => ({ f: p.f, col: Number(p.el.value) })));
+  };
+  dlg.replaceChildren(h("h2", {}, `Import ${rows.length} baris`),
+    ...picks.map(({ f, el }) => h("label", { class: "map" }, f.label, el)),
+    h("div", { class: "actions" }, h("button", { onclick: () => dlg.close() }, "Batal"), h("button", { class: "primary", onclick: run }, "Import")));
+  dlg.showModal();
+}
+function importValue(f, raw) {
+  const s = String(raw ?? "").trim();
+  if (f.key === "jumlah") return Math.max(1, Math.round(num(s)) || 1);
+  if (f.key === "kontak") return s.replace(/[^\d+\s()-]/g, "").replace(/^8/, "08").slice(0, 20);
+  if (f.type === "select") return f.options.find(o => o.toLowerCase() === s.toLowerCase());
+  return s.slice(0, f.type === "notes" ? 2000 : 300);
+}
+function importGuests(rows, mapping) {
+  const def = moduleDef("tamu"), keyOf = d => `${d.nama}|${waNumber(d.kontak)}`.toLowerCase();
+  const seen = new Set(itemsOf("tamu").map(r => keyOf(r.data)));
+  let added = 0;
+  for (const row of rows) {
+    const data = defaultsFor(def);
+    for (const { f, col } of mapping) {
+      const v = col < 0 ? undefined : importValue(f, row[col]);
+      if (v !== undefined) data[f.key] = v;
+    }
+    if (!data.nama || seen.has(keyOf(data))) continue;
+    seen.add(keyOf(data));
+    writeRecord(newId(), "tamu", data);
+    added++;
+  }
+  commit();
+  toast(`${added} tamu diimport, ${rows.length - added} dilewati (kosong/duplikat).`);
+}
+
+// ---- Rekap tamu dan seserahan ----
+function guestSummary() {
+  const def = moduleDef("tamu"), all = itemsOf("tamu"), ui = uiOf("tamu");
+  const file = h("input", { type: "file", accept: ".csv,.xlsx,.xls", hidden: true, onchange: e => { const f = e.target.files[0]; e.target.value = ""; if (f) startImport(f); } });
+  const cards = fieldOf(def, "sisi").options.map(side => {
+    const list = all.filter(r => r.data.sisi === side), invited = headCount(list), yes = headCount(list.filter(isAttending));
+    return h("button", { "aria-pressed": String(ui.filters.sisi === side), onclick: () => { ui.filters.sisi = ui.filters.sisi === side ? "" : side; ui.open = true; render(); } },
+      h("span", { class: "small muted" }, side), h("b", {}, `${yes}/${invited}`), h("span", { class: "small muted" }, `${list.length} undangan`), bar(percent(yes, invited)));
+  });
+  return h("section", { class: "panel x-extra" },
+    h("p", { style: "margin-top:0" }, h("b", {}, `${all.length} undangan, ${headCount(all)} orang, ${headCount(all.filter(isAttending))} hadir`)),
+    h("div", { class: "stats" }, cards),
+    h("div", { class: "chips" }, h("button", { onclick: () => file.click() }, "Import Excel/CSV"), h("button", { onclick: openTemplate }, "Pesan WA"), file));
+}
+function giftSummary() {
+  const def = moduleDef("seserahan"), list = itemsOf("seserahan"), bought = list.filter(r => isDone(def, r));
+  return h("section", { class: "panel x-extra" },
+    h("div", { class: "split" }, h("b", {}, `${bought.length}/${list.length} dibeli`), h("span", {}, `${rupiah(sumOf(bought, "anggaran"))} / ${rupiah(sumOf(list, "anggaran"))}`)),
+    bar(percent(bought.length, list.length)));
+}
+
+// ---- Meja ----
+function assignGuest(id, table) {
+  putRecord(id, "tamu", { ...state.records[id].data, meja: table });
+}
+function tableCard(table, free) {
+  const name = table.data.nama, seated = itemsOf("tamu").filter(r => r.data.meja === name), used = headCount(seatsAt(name)), cap = num(table.data.kapasitas);
+  const pick = h("select", { "aria-label": "Tambah tamu ke " + name, onchange: e => { const id = e.target.value; e.target.blur(); if (id) assignGuest(id, name); } },
+    h("option", { value: "" }, "+ Tambah tamu"), free.map(r => h("option", { value: r.id }, `${r.data.nama} (${num(r.data.jumlah)})`)));
+  return h("article", { class: "card" },
+    h("div", { class: "split" }, h("h3", {}, name), h("b", { class: used >= cap ? "late" : "" }, `${used}/${cap}`)),
+    bar(percent(used, cap)),
+    used >= cap ? h("p", { class: "late small" }, used > cap ? "⚠ Melebihi kapasitas" : "Meja penuh") : "",
+    h("div", { class: "chips" }, seated.map(r => h("button", { class: "pill", "aria-label": `Keluarkan ${r.data.nama}`, onclick: () => assignGuest(r.id, "") }, `${r.data.nama} (${num(r.data.jumlah)}) ✕`))),
+    h("div", { class: "opt" }, pick, h("button", { onclick: () => openForm("meja", table.id) }, "Edit")),
+    h("button", { class: "danger", onclick: () => confirmDelete(moduleDef("meja"), table) }, "Hapus meja"));
+}
+function renderTables() {
+  const tables = itemsOf("meja").sort((a, b) => a.data.nama.localeCompare(b.data.nama, "id", { numeric: true }));
+  const names = new Set(tables.map(t => t.data.nama));
+  const free = itemsOf("tamu").filter(r => !names.has(r.data.meja) && r.data.rsvp !== optionAt("tamu", "rsvp", 2)).sort((a, b) => a.data.nama.localeCompare(b.data.nama));
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, "Meja"), addButton("Tambah meja", () => openForm("meja"))),
+    h("p", { class: "muted" }, `${headCount(free)} orang belum dapat meja`),
+    h("div", { id: "results", class: "grid" }, tables.length ? tables.map(t => tableCard(t, free)) : h("p", { class: "panel empty" }, "Belum ada meja.")));
+}
+const g3RenderModule = renderModule;
+renderModule = key => key === "meja" ? renderTables() : g3RenderModule(key);
+
+const g3Render = render;
+render = () => {
+  g3Render();
+  if (!state.started) return;
+  const extra = state.view === "tamu" ? guestSummary() : state.view === "seserahan" ? giftSummary() : null;
+  if (extra) $("#view .head")?.after(extra);
+  const seg = $("#view .seg"), active = seg && $("[aria-current=page]", seg);
+  if (active) seg.scrollLeft = active.offsetLeft - seg.offsetLeft - 40;
+};
+
+// == SECTION: MODUL HARI H & PENCARIAN == (butuh tambahan Tahap 2 dan 3)
+Object.assign(ICONS, {
+  timeline: "M6 3v18M6 7h12M6 12h8M6 17h10", music: "M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z",
+  image: "M4 4h16v16H4zM4 16l5-5 5 5 3-3 3 3M15 9h.01", doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",
+  phone: "M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2", search: "M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5"
+});
+MORE_PAGES.push("rundown", "musik", "moodboard", "dokumen", "darurat");
+const CUSTOM_VIEWS = ["menu", "darurat", "cari"];
+const MAX_IMAGE_CHARS = 160000, MAX_ALL_IMAGES = 2000000;
+
+const g4Pages = pages;
+pages = () => { const list = g4Pages(); list.splice(-2, 0, ["darurat", "Kontak Darurat", "phone"]); return list; };
+
+// ---- Opsi vendor di rundown, nama vendor ikut berubah, urutan lagu ----
+const g4ModuleDef = moduleDef;
+moduleDef = key => {
+  const def = g4ModuleDef(key);
+  if (key === "rundown") def.fields = def.fields.map(f => f.key === "vendor" ? { ...f, options: [...new Set(itemsOf("vendor").map(v => v.data.nama))] } : f);
+  return def;
+};
+const g4OptionEditor = optionEditor;
+optionEditor = (def, f) => def.key === "rundown" && f.key === "vendor" ? h("p", { class: "small muted" }, "Diambil dari modul Vendor.") : g4OptionEditor(def, f);
+
+const songs = () => itemsOf("musik").sort((a, b) => num(a.data.urutan) - num(b.data.urutan) || a.id.localeCompare(b.id));
+const g4PutRecord = putRecord;
+putRecord = (id, module, data) => {
+  const old = state.records[id]?.data;
+  if (module === "vendor" && old && old.nama !== data.nama)
+    for (const r of itemsOf("rundown")) if (r.data.vendor === old.nama) writeRecord(r.id, r.module, { ...r.data, vendor: data.nama });
+  if (module === "musik" && data.urutan === undefined) data = { ...data, urutan: Math.max(0, ...songs().map(r => num(r.data.urutan))) + 1 };
+  g4PutRecord(id, module, data);
+};
+
+// ---- Input khusus: jam dan gambar ----
+const uploadedChars = () => itemsOf("moodboard").reduce((a, r) => a + (String(r.data.gambar).startsWith("data:") ? r.data.gambar.length : 0), 0);
+const isImage = v => safeUrl(v) || /^data:image\/(jpeg|png|webp);base64,/.test(v || "");
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("gambar")); };
+    img.src = url;
+  });
+}
+// Kecilkan bertahap sampai sekitar 120 KB agar muat di penyimpanan perangkat.
+async function compressImage(file) {
+  const img = await loadImage(file), canvas = document.createElement("canvas");
+  for (let side = 1200; side >= 400; side -= 200) {
+    const scale = Math.min(1, side / Math.max(img.width, img.height));
+    canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    for (const quality of [0.8, 0.65, 0.5]) {
+      const out = canvas.toDataURL("image/jpeg", quality);
+      if (out.length <= MAX_IMAGE_CHARS) return out;
+    }
+  }
+  throw new Error("terlalu besar");
+}
+function imageInput(value) {
+  const box = h("div", { id: "f_gambar" });
+  const preview = h("img", { class: "preview", alt: "Pratinjau", hidden: true });
+  const url = h("input", { type: "url", placeholder: "Tempel link gambar (https://…)", value: safeUrl(value) ? value : "", oninput: e => set(e.target.value.trim()) });
+  const file = h("input", { type: "file", accept: "image/*", "aria-label": "Unggah gambar", onchange: async e => {
+    const picked = e.target.files[0];
+    if (!picked) return;
+    try {
+      const out = await compressImage(picked);
+      if (uploadedChars() + out.length > MAX_ALL_IMAGES) return toast("Kuota foto unggahan penuh. Pakai link gambar atau hapus foto lama.");
+      url.value = ""; set(out);
+    } catch { toast("Gambar tidak bisa diproses. Coba format JPG atau PNG."); }
+  } });
+  function set(v) { box.dataset.value = v; preview.hidden = !isImage(v); if (isImage(v)) preview.src = v; }
+  box.append(url, h("div", { class: "small muted" }, "atau unggah:"), file, preview);
+  set(value || "");
+  return box;
+}
+const g4InputFor = inputFor;
+inputFor = (f, v) => {
+  if (f.key === "gambar") return imageInput(v);
+  if (["mulai", "selesai"].includes(f.key)) return h("input", { id: "f_" + f.key, type: "time", value: v || "" });
+  return g4InputFor(f, v);
+};
+const g4ReadInput = readInput;
+readInput = (f, el) => f.key === "gambar" ? el.dataset.value || "" : g4ReadInput(f, el);
+const g4FieldError = fieldError;
+fieldError = (f, v) => f.key === "gambar" ? (isImage(v) ? "" : "Isi link gambar http(s) atau unggah foto.") : g4FieldError(f, v);
+
+const g4Export = exportRows;
+exportRows = key => {
+  const rows = g4Export(key);
+  if (key === "moodboard") return rows.map(row => row.map(c => String(c).startsWith("data:") ? "(foto unggahan, ada di backup JSON)" : c));
+  if (key !== "musik" && key !== "rundown") return rows;
+  const def = moduleDef(key), list = key === "musik" ? songs() : rundownSorted();
+  return [rows[0], ...list.map(r => def.fields.map(f => plainValue(f, r.data[f.key])))];
+};
+
+// ---- Rundown ----
+function rundownSorted() {
+  const order = fieldOf(moduleDef("rundown"), "acara").options;
+  return itemsOf("rundown").sort((a, b) => order.indexOf(a.data.acara) - order.indexOf(b.data.acara) || String(a.data.mulai).localeCompare(String(b.data.mulai)));
+}
+function chipFilter(options, current, pick) {
+  return h("div", { class: "chips", style: "margin:0 0 12px" }, ["Semua", ...options].map(o => {
+    const value = o === "Semua" ? "" : o;
+    return h("button", { class: "pill" + (current === value ? " on" : ""), "aria-pressed": String(current === value), onclick: () => { pick(value); render(); } }, o);
+  }));
+}
+function rundownRow(r) {
+  const d = r.data, info = [d.lokasi, personName(d.pic) && "PIC: " + personName(d.pic), d.vendor].filter(Boolean).join(", ");
+  return h("li", {}, h("time", {}, d.mulai, d.selesai ? h("div", { class: "small muted" }, d.selesai) : ""),
+    h("div", {}, h("b", {}, d.kegiatan), h("div", { class: "small muted" }, info)),
+    h("div", { class: "row no-print" }, h("button", { onclick: () => openForm("rundown", r.id) }, "Edit"), h("button", { class: "danger", "aria-label": "Hapus " + d.kegiatan, onclick: () => confirmDelete(moduleDef("rundown"), r) }, "✕")));
+}
+function renderRundown() {
+  const ui = uiOf("rundown"), events = fieldOf(moduleDef("rundown"), "acara").options, all = rundownSorted();
+  const shown = ui.event ? [ui.event] : [...events, ...new Set(all.map(r => r.data.acara).filter(a => !events.includes(a)))];
+  const groups = shown.map(e => [e, all.filter(r => r.data.acara === e)]).filter(g => g[1].length);
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, "Rundown"), h("div", { class: "row" },
+      h("button", { onclick: () => window.print() }, "Cetak"), addButton("Tambah", () => openForm("rundown")))),
+    chipFilter(events, ui.event || "", v => ui.event = v),
+    h("div", { id: "results" }, groups.length ? groups.map(([name, rows]) => h("section", { class: "panel", style: "margin-bottom:12px" }, h("h2", { style: "margin-bottom:10px" }, name), h("ol", { class: "timeline" }, rows.map(rundownRow))))
+      : h("p", { class: "panel empty" }, "Belum ada kegiatan.")));
+}
+
+// ---- Kontak darurat ----
+function contactRow(name, detail, phone) {
+  const number = waNumber(phone), tel = String(phone || "").replace(/[^\d+]/g, "");
+  return h("div", { class: "contact" }, h("div", {}, h("b", {}, name), h("div", { class: "small muted" }, detail || "")),
+    tel ? h("div", { class: "row", style: "flex-wrap:nowrap" }, h("a", { class: "call", href: "tel:" + tel }, "Telepon"), number ? h("a", { class: "call", href: "https://wa.me/" + number, target: "_blank", rel: "noopener" }, "WA") : "")
+      : h("span", { class: "small late" }, "Nomor kosong"));
+}
+function renderEmergency() {
+  const vendorDef = moduleDef("vendor"), deal = fieldOf(vendorDef, "status").options.slice(2);
+  const vendors = itemsOf("vendor").sort((a, b) => deal.includes(b.data.status) - deal.includes(a.data.status) || a.data.nama.localeCompare(b.data.nama));
+  const roles = fieldOf(moduleDef("orang"), "peran").options.slice(2);
+  const crew = itemsOf("orang").filter(p => roles.includes(p.data.peran)).sort((a, b) => roles.indexOf(b.data.peran) - roles.indexOf(a.data.peran));
+  const block = (title, rows, empty) => h("section", { class: "panel" }, h("h2", {}, title), rows.length ? rows : h("p", { class: "muted" }, empty));
+  $("#view").replaceChildren(h("div", { class: "head" }, h("h1", {}, "Kontak Darurat")), h("div", { class: "grid" },
+    block("Panitia & keluarga", crew.map(p => contactRow(p.data.nama, p.data.hubungan || p.data.peran, p.data.telepon)), "Tambahkan di modul Orang."),
+    block("Vendor", vendors.map(v => contactRow(v.data.nama, v.data.kategori, v.data.wa)), "Tambahkan di modul Vendor.")));
+}
+
+// ---- Moodboard ----
+function photoCard(r) {
+  const d = r.data, src = isImage(d.gambar) ? d.gambar : "";
+  const img = h("img", { src, alt: d.catatan || "Inspirasi", loading: "lazy", referrerpolicy: "no-referrer" });
+  img.onerror = () => img.replaceWith(safeUrl(src) ? h("a", { href: src, target: "_blank", rel: "noopener" }, "Buka tautan") : h("span", { class: "muted" }, "Gambar rusak"));
+  return h("article", { class: "card" }, img, h("div", { class: "small muted" }, asList(d.tag).join(", ")), h("div", { class: "small" }, d.catatan || ""),
+    h("div", { class: "row" }, h("button", { onclick: () => openForm("moodboard", r.id) }, "Edit"), h("button", { class: "danger", onclick: () => confirmDelete({ ...moduleDef("moodboard"), titleField: "judul" }, r) }, "Hapus")));
+}
+function renderMoodboard() {
+  const ui = uiOf("moodboard"), tags = fieldOf(moduleDef("moodboard"), "tag").options;
+  const list = itemsOf("moodboard").filter(r => !ui.tag || asList(r.data.tag).includes(ui.tag)).sort((a, b) => b.updatedAt - a.updatedAt);
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, "Moodboard"), addButton("Tambah foto", () => openForm("moodboard"))),
+    chipFilter(tags, ui.tag || "", v => ui.tag = v),
+    h("div", { id: "results", class: "gallery" }, list.length ? list.map(photoCard) : h("p", { class: "panel empty" }, "Belum ada foto.")),
+    h("p", { class: "small muted" }, `Kuota unggahan terpakai ${Math.round(uploadedChars() / MAX_ALL_IMAGES * 100)}%`));
+}
+
+// ---- Musik: urutan drag & drop ----
+let dragging = false;
+function saveOrder(ids) {
+  // Lagu yang tampil bertukar tempat hanya di antara posisi mereka sendiri.
+  const all = songs().map(r => r.id), slots = all.map((id, i) => ids.includes(id) ? i : -1).filter(i => i >= 0);
+  slots.forEach((slot, i) => all[slot] = ids[i]);
+  all.forEach((id, i) => { const r = state.records[id]; if (r.data.urutan !== i + 1) writeRecord(id, "musik", { ...r.data, urutan: i + 1 }); });
+  commit();
+}
+function startDrag(event, row) {
+  event.preventDefault();
+  const box = row.parentElement;
+  dragging = true; row.classList.add("drag");
+  const move = e => {
+    const over = document.elementFromPoint(e.clientX, e.clientY)?.closest(".song");
+    if (over && over !== row && over.parentElement === box) {
+      const rect = over.getBoundingClientRect();
+      box.insertBefore(row, e.clientY > rect.top + rect.height / 2 ? over.nextSibling : over);
+    }
+    if (e.clientY < 80) window.scrollBy(0, -12);
+    if (e.clientY > innerHeight - 100) window.scrollBy(0, 12);
+  };
+  const end = () => {
+    window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end); window.removeEventListener("pointercancel", end);
+    dragging = false;
+    saveOrder($$(".song", box).map(el => el.dataset.id));
+  };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+}
+function shiftSong(ids, i, step) {
+  if (i + step < 0 || i + step >= ids.length) return;
+  [ids[i], ids[i + step]] = [ids[i + step], ids[i]];
+  saveOrder(ids);
+}
+function songRow(r, i, ids) {
+  const d = r.data;
+  const row = h("article", { class: "card song", "data-id": r.id },
+    h("button", { class: "grip", "aria-label": `Geser ${d.judul}. Panah atas atau bawah untuk memindah`,
+      onpointerdown: e => startDrag(e, row), onkeydown: e => { const step = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (step) { e.preventDefault(); shiftSong([...ids], i, step); } } }, "≡"),
+    h("div", {}, h("b", {}, d.judul), h("div", { class: "small muted" }, [d.artis, d.momen].filter(Boolean).join(", ")), safeUrl(d.link) ? h("a", { href: d.link, target: "_blank", rel: "noopener" }, "▶ Putar") : ""),
+    h("div", { class: "row" }, h("button", { onclick: () => openForm("musik", r.id) }, "Edit"), h("button", { class: "danger", "aria-label": "Hapus " + d.judul, onclick: () => confirmDelete(moduleDef("musik"), r) }, "✕")));
+  return row;
+}
+function renderMusic() {
+  const ui = uiOf("musik"), moments = fieldOf(moduleDef("musik"), "momen").options;
+  const list = songs().filter(r => !ui.moment || r.data.momen === ui.moment), ids = list.map(r => r.id);
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, "Musik"), addButton("Tambah lagu", () => openForm("musik"))),
+    chipFilter(moments, ui.moment || "", v => ui.moment = v),
+    h("div", { id: "results" }, list.length ? list.map((r, i) => songRow(r, i, ids)) : h("p", { class: "panel empty" }, "Belum ada lagu.")));
+}
+
+const CUSTOM_MODULES = { rundown: renderRundown, moodboard: renderMoodboard, musik: renderMusic };
+const g4RenderModule = renderModule;
+renderModule = key => CUSTOM_MODULES[key] ? CUSTOM_MODULES[key]() : g4RenderModule(key);
+
+// ---- Menu dan pencarian global ----
+function renderMenu() {
+  const list = pages().filter(p => MORE_PAGES.includes(p[0]));
+  $("#view").replaceChildren(h("div", { class: "head" }, h("h1", {}, "Lainnya")),
+    h("div", { class: "menu" }, list.map(([id, label, ic]) => h("button", { onclick: () => go(id) }, icon(ic), label))));
+}
+let query = "";
+function searchGroups() {
+  const q = query.trim().toLowerCase();
+  if (q.length < 2) return [];
+  return Object.keys(CONFIG.modules).map(key => {
+    const def = moduleDef(key);
+    const hits = itemsOf(key).filter(r => def.fields.some(f => f.key !== "gambar" && plainValue(f, r.data[f.key]).toLowerCase().includes(q)));
+    return { def, hits };
+  }).filter(g => g.hits.length);
+}
+function hitTitle(def, r) {
+  const d = r.data;
+  if (def.key === "jadwal") return `${d.termin} ${d.vendor}`;
+  if (def.key === "moodboard") return d.catatan || asList(d.tag).join(", ") || "Foto";
+  return d[def.titleField] || def.item;
+}
+function drawHits(box) {
+  const groups = searchGroups();
+  box.replaceChildren(...(groups.length ? groups.map(({ def, hits }) => h("section", { class: "panel", style: "margin-top:10px" }, h("h3", {}, `${def.label} (${hits.length})`),
+    hits.slice(0, 20).map(r => h("button", { class: "near", onclick: () => openForm(def.key, r.id) }, h("span", {}, hitTitle(def, r)), h("span", { class: "muted" }, "Buka")))))
+    : [h("p", { class: "muted" }, query.trim().length < 2 ? "Ketik minimal 2 huruf." : "Tidak ditemukan.")]));
+}
+function renderSearch() {
+  const box = h("div", { id: "hits" });
+  const input = h("input", { type: "search", value: query, placeholder: "Cari tamu, vendor, dokumen…", "aria-label": "Cari semua", oninput: e => { query = e.target.value; drawHits(box); } });
+  $("#view").replaceChildren(h("div", { class: "head" }, h("h1", {}, "Cari")), input, box);
+  drawHits(box);
+}
+const openSearch = () => { go("cari"); $("#view input[type=search]")?.focus(); };
+const findButton = () => h("button", { class: "find", "aria-label": "Cari semua", onclick: openSearch }, icon("search"));
+$("header .row").prepend(findButton());
+$("aside [data-nav]").before(findButton());
+window.addEventListener("keydown", e => {
+  if (e.key === "/" && state.started && !e.target.matches("input,textarea,select") && !$("dialog[open]")) { e.preventDefault(); openSearch(); }
+});
+
+// ---- Navigasi ----
+const g4Chrome = renderChrome;
+renderChrome = () => {
+  g4Chrome();
+  const active = MORE_PAGES.includes(state.view) || state.view === "menu";
+  $("nav.bottom").lastChild.replaceWith(h("button", { "aria-current": active ? "page" : false, onclick: () => go("menu") }, icon("more"), h("span", {}, "Lainnya")));
+};
+const g4Segmented = segmented;
+segmented = () => MORE_PAGES.includes(state.view) ? h("button", { class: "back x-extra", onclick: () => go("menu") }, "‹ Menu") : g4Segmented();
+
+const g4Render = render;
+render = () => {
+  if (!state.started || dragging) return;
+  if (!CUSTOM_VIEWS.includes(state.view)) return g4Render();
+  renderChrome();
+  fab.hidden = state.view !== "darurat";
+  const box = $("#hits");
+  if (state.view === "cari" && box && document.activeElement?.matches("#view input[type=search]")) return drawHits(box);
+  ({ menu: renderMenu, darurat: renderEmergency, cari: renderSearch })[state.view]();
+  const back = segmented();
+  if (back) $("#view").prepend(back);
+};
+
 startAuth();
 </script>
 </body>
