@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5c48">
+<title>Wedding Planner</title>
+<style>
+/* == SECTION: UI (gaya) == */
+:root{color-scheme:light;--bg:#f2f6f3;--surface:#fff;--sunk:#e8efea;--ink:#1c2a24;--muted:#5b6b63;--line:#d6e0da;--sirih:#1f5c48;--on-sirih:#f6fbf8;--emas:#8a6a17;--mawar:#a63d55;--melati:#fffdf3;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101915;--surface:#18241f;--sunk:#213029;--ink:#e6efe9;--muted:#9db0a6;--line:#2e4037;--sirih:#8fcdb2;--on-sirih:#0f241b;--emas:#e0bd6a;--mawar:#f095a9;--melati:#f4eed8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+h1{font-size:1.75rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+a{color:var(--sirih)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+button.primary{background:var(--sirih);border-color:var(--sirih);color:var(--on-sirih);font-weight:600}
+button.danger{color:var(--mawar)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sirih);flex:none}
+textarea{min-height:88px;resize:vertical}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:.875rem}.late{color:var(--mawar);font-weight:600}
+#app{min-height:100vh}
+aside{display:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
+.brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sirih)}
+.status[data-s=offline]::before{background:var(--mawar)}.status[data-s=saving]::before{background:var(--emas)}
+main{padding:8px 16px 100px;max-width:1100px;margin:0 auto;min-width:0}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{border:0;background:none;border-radius:0;color:var(--muted)}
+nav.bottom button{flex:1;min-width:0;padding:8px 2px;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button[aria-current=page]{color:var(--sirih);font-weight:700;background:var(--sunk)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.hero{background:#1f5c48;color:#f6fbf8;border-radius:120px 120px 18px 18px;padding:34px 20px 22px;text-align:center;margin-bottom:16px}
+.hero .big{font-family:var(--serif);font-size:clamp(3.6rem,18vw,6.5rem);line-height:1;margin:6px 0}
+.hero p{margin:4px 0;overflow-wrap:anywhere}
+.hero button{margin-top:10px;color:#1c2a24;background:#f6fbf8}
+.melati{display:flex;justify-content:space-between;gap:2px;margin:12px 0 4px}
+.melati i{flex:1;max-width:16px;aspect-ratio:2/3;border-radius:50% 50% 45% 45%;border:1.5px solid var(--muted);opacity:.55}
+.melati i.on{background:var(--melati);border-color:var(--emas);opacity:1;box-shadow:inset 0 -5px 0 #b9d3a6}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.money{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.money b{font-variant-numeric:tabular-nums}
+.near{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 0}
+.near>span{min-width:0;overflow-wrap:anywhere}
+.chart{position:relative;height:280px}
+.tools{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;margin-bottom:12px}
+.filters{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-column:1/-1}
+.group{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cards{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-wrap:anywhere}
+.card dl{display:grid;grid-template-columns:minmax(90px,35%) 1fr;gap:3px 10px;margin:8px 0;font-size:.875rem}
+.card dt{color:var(--muted)}.card dd{margin:0;white-space:pre-wrap;min-width:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.title{display:flex;align-items:center;gap:8px;font-weight:600}
+.done .name{text-decoration:line-through;color:var(--muted)}
+.tick{width:44px;height:44px;padding:0;border-radius:50%;flex:none;font-size:1.1rem}
+.done .tick{background:var(--sirih);color:var(--on-sirih)}
+.tablewrap{display:none;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.875rem}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th button{border:0;background:none;padding:0;font-weight:700;white-space:nowrap}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.act{white-space:nowrap}
+td .title{min-width:240px}
+.empty{text-align:center;padding:32px 16px}
+dialog{width:min(560px,calc(100vw - 20px));max-height:92vh;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:18px}
+dialog::backdrop{background:rgba(5,20,12,.55)}
+label.f{display:block;margin:10px 0;font-size:.875rem;font-weight:600}
+label.f>input,label.f>select,label.f>textarea{margin-top:4px;font-weight:400;font-size:1rem}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}
+.err{color:var(--mawar);font-size:.875rem;margin:4px 0}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+details{margin-bottom:10px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:6px 0}
+#gate{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;gap:12px;justify-items:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+@media(min-width:768px){
+ #app{display:grid;grid-template-columns:210px minmax(0,1fr)}
+ aside{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;padding:18px 12px;background:var(--surface);border-right:1px solid var(--line);overflow:auto}
+ aside nav{display:flex;flex-direction:column;gap:4px;flex:1;margin-top:14px}
+ aside nav button{display:flex;gap:10px;align-items:center;border-radius:10px;text-align:left}
+ nav.bottom,header{display:none}
+ main{padding:20px 24px 40px;width:100%}
+ #toast{bottom:24px}
+ .grid,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid .wide{grid-column:1/-1}
+}
+@media(min-width:1024px){.cards{display:none}.tablewrap{display:block}}
+</style>
+</head>
+<body>
+<div id="gate" hidden></div>
+<div id="app" hidden>
+  <aside>
+    <div class="brand" data-brand></div>
+    <span class="status" data-status role="status"></span>
+    <nav data-nav></nav>
+    <button data-theme-btn>Ganti tema</button>
+    <button data-logout hidden>Keluar</button>
+  </aside>
+  <div>
+    <header>
+      <div class="brand" data-brand></div>
+      <div class="row" style="flex-wrap:nowrap"><span class="status" data-status role="status"></span><button data-theme-btn aria-label="Ganti tema">◐</button></div>
+    </header>
+    <main id="view"></main>
+  </div>
+  <nav class="bottom" data-nav></nav>
+</div>
+<dialog id="dlg"></dialog>
+<dialog id="ask"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script type="module">
+// == SECTION: CONFIG ==
+const firebaseConfig = {
+  apiKey: "AIzaSyDNw03UeigAq-b_Ws1PIFUeOFyle-1byY0",
+  authDomain: "wedding-planner-e8698.firebaseapp.com",
+  projectId: "wedding-planner-e8698",
+  storageBucket: "wedding-planner-e8698.firebasestorage.app",
+  messagingSenderId: "826176689720",
+  appId: "1:826176689720:web:b9e8abb1696c91eb2578cd"
+};
+const ALLOWED_EMAILS = [
+  "alvifauzan32@gmail.com",
+  "venskaaurell@gmail.com"
+];
+const WEDDING_ID = "main";
+const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+
+const PERIODS = ["12 bulan", "9 bulan", "6 bulan", "3 bulan", "1 bulan", "1 minggu", "Hari H"];
+
+/* Tipe field: text, number, currency, date, select, multiselect, checkbox, url, phone, notes, person.
+   col:true = tampil sebagai kolom tabel. */
+const CONFIG = {
+  modules: {
+    checklist: {
+      label: "Checklist", item: "tugas", icon: "check", titleField: "tugas", groupBy: "periode",
+      roles: { date: "tenggat", status: "status", budget: "anggaran", actual: "realisasi", category: "kategori" },
+      doneValue: "Selesai",
+      fields: [
+        { key: "tugas", label: "Tugas", type: "text", required: true, col: true },
+        { key: "periode", label: "Periode", type: "select", required: true, options: PERIODS },
+        { key: "kategori", label: "Kategori", type: "select", col: true, options: ["Perencanaan", "Dokumen KUA", "Catatan Sipil", "Venue & Katering", "Busana & Rias", "Dekorasi", "Dokumentasi", "Undangan & Souvenir", "Adat & Acara", "Kesehatan", "Lainnya"] },
+        { key: "pic", label: "PIC", type: "person", col: true },
+        { key: "tenggat", label: "Tenggat", type: "date", col: true },
+        { key: "status", label: "Status", type: "select", col: true, options: ["Belum", "Berjalan", "Selesai"] },
+        { key: "prioritas", label: "Prioritas", type: "select", col: true, options: ["Tinggi", "Sedang", "Rendah"] },
+        { key: "anggaran", label: "Anggaran", type: "currency", col: true },
+        { key: "realisasi", label: "Realisasi (sudah dibayar)", type: "currency", col: true },
+        { key: "dibayarOleh", label: "Dibayar oleh", type: "person" },
+        { key: "catatan", label: "Catatan", type: "notes" }
+      ]
+    },
+    orang: {
+      label: "Orang", item: "orang", icon: "people", titleField: "nama",
+      fields: [
+        { key: "nama", label: "Nama", type: "text", required: true, col: true },
+        { key: "peran", label: "Peran", type: "select", col: true, options: ["Saya", "Pasangan", "Keluarga", "Panitia"] },
+        { key: "hubungan", label: "Hubungan / tugas", type: "text", col: true },
+        { key: "telepon", label: "Telepon", type: "phone", col: true },
+        { key: "email", label: "Email", type: "text", col: true },
+        { key: "catatan", label: "Catatan", type: "notes" }
+      ]
+    }
+  }
+};
+const FIELD_TYPES = { text: "Teks", number: "Angka", currency: "Rupiah", date: "Tanggal", select: "Pilihan", multiselect: "Pilihan ganda", checkbox: "Centang", url: "Tautan", phone: "Telepon", notes: "Catatan panjang", person: "Orang" };
+
+// [periode, kategori, tugas, prioritas, catatan]
+const TEMPLATE = [
+  [0, "Perencanaan", "Diskusikan konsep, adat, dan jumlah tamu", "Tinggi"],
+  [0, "Perencanaan", "Tetapkan total anggaran dan sumber dana", "Tinggi"],
+  [0, "Adat & Acara", "Pertemuan keluarga dan lamaran", "Tinggi"],
+  [0, "Venue & Katering", "Survei dan booking venue", "Tinggi"],
+  [1, "Perencanaan", "Pilih wedding organizer atau bentuk panitia keluarga", "Sedang"],
+  [1, "Venue & Katering", "Test food dan booking katering", "Tinggi"],
+  [1, "Dokumentasi", "Booking fotografer dan videografer", "Sedang"],
+  [1, "Busana & Rias", "Booking MUA / perias adat", "Tinggi"],
+  [2, "Busana & Rias", "Pesan busana akad / pemberkatan dan resepsi", "Tinggi"],
+  [2, "Dekorasi", "Booking dekorasi", "Sedang"],
+  [2, "Adat & Acara", "Booking MC, hiburan, dan sound system", "Sedang"],
+  [2, "Perencanaan", "Pesan cincin kawin", "Sedang"],
+  [3, "Dokumen KUA", "Surat pengantar nikah dari desa/kelurahan (N1) lewat RT/RW", "Tinggi", "Muslim (KUA). Hapus jika tidak relevan. Cek syarat terbaru di KUA setempat."],
+  [3, "Dokumen KUA", "Siapkan fotokopi KTP, KK, dan akta kelahiran kedua mempelai", "Tinggi"],
+  [3, "Dokumen KUA", "Pas foto latar biru 2x3 dan 4x6", "Sedang", "Konfirmasi jumlah lembar ke KUA."],
+  [3, "Dokumen KUA", "Surat rekomendasi nikah (jika menikah di luar kecamatan domisili)", "Tinggi"],
+  [3, "Dokumen KUA", "Formulir permohonan (N2), persetujuan mempelai (N4), izin orang tua (N5) bila perlu", "Tinggi", "N5 untuk calon mempelai di bawah 21 tahun."],
+  [3, "Dokumen KUA", "Izin atasan / dokumen khusus (TNI, Polri, duda/janda, WNA)", "Sedang"],
+  [3, "Dokumen KUA", "Daftar nikah di KUA atau Simkah", "Tinggi", "Paling lambat 10 hari kerja sebelum akad. Gratis di KUA pada jam kerja, Rp 600.000 di luar itu."],
+  [3, "Catatan Sipil", "Daftar pemberkatan di rumah ibadah dan ikuti pembinaan pranikah", "Tinggi", "Non-Muslim. Hapus jika tidak relevan."],
+  [3, "Catatan Sipil", "Siapkan syarat pencatatan di Disdukcapil (KTP, KK, akta lahir, foto, saksi)", "Tinggi", "Syarat bisa berbeda per daerah."],
+  [3, "Kesehatan", "Pemeriksaan kesehatan pranikah", "Sedang"],
+  [3, "Undangan & Souvenir", "Desain undangan dan pesan souvenir", "Sedang"],
+  [4, "Dokumen KUA", "Ikuti Bimbingan Perkawinan (Bimwin)", "Sedang"],
+  [4, "Undangan & Souvenir", "Susun daftar tamu dan sebar undangan", "Tinggi"],
+  [4, "Busana & Rias", "Fitting busana dan uji coba rias", "Sedang"],
+  [4, "Adat & Acara", "Siapkan mahar dan seserahan", "Tinggi"],
+  [4, "Perencanaan", "Bagi tugas panitia dan saksi nikah", "Sedang"],
+  [5, "Perencanaan", "Konfirmasi ulang semua vendor dan jadwal", "Tinggi"],
+  [5, "Venue & Katering", "Lunasi pembayaran vendor", "Tinggi"],
+  [5, "Adat & Acara", "Gladi bersih dan susunan acara", "Sedang"],
+  [6, "Dokumen KUA", "Bawa berkas, mahar, cincin, dan hadirkan wali serta saksi", "Tinggi"],
+  [6, "Perencanaan", "Serahkan amplop pelunasan dan kontak darurat ke panitia", "Sedang"],
+  [6, "Catatan Sipil", "Setelah hari H: catatkan perkawinan di Disdukcapil", "Tinggi", "Non-Muslim: paling lambat 60 hari setelah pemberkatan."]
+];
+
+// == SECTION: STATE ==
+const state = { records: {}, dirty: new Set(), view: "home", ui: {}, user: null, started: false };
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const cloudEnabled = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+function meta() {
+  const d = state.records._settings?.data || {};
+  return { info: d.info || {}, labels: d.labels || {}, options: d.options || {}, custom: d.custom || {}, done: d.done || {} };
+}
+function saveMeta(change) {
+  const m = structuredClone(meta());
+  change(m);
+  putRecord("_settings", "_meta", m);
+}
+function moduleDef(key) {
+  const base = CONFIG.modules[key], m = meta();
+  const fields = [...base.fields, ...(m.custom[key] || [])].map(f => ({
+    ...f,
+    label: m.labels[`${key}:${f.key}`] || f.label,
+    options: m.options[`${key}:${f.key}`] || f.options || []
+  }));
+  return { ...base, key, fields, label: m.labels[key] || base.label, doneValue: m.done[key] || base.doneValue };
+}
+const fieldOf = (def, key) => def.fields.find(f => f.key === key);
+const itemsOf = key => Object.values(state.records).filter(r => r.module === key && !r.deleted);
+const personName = id => state.records[id] && !state.records[id].deleted ? state.records[id].data.nama : "";
+const isDone = (def, r) => Boolean(def.roles?.status) && r.data[def.roles.status] === def.doneValue;
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+// == SECTION: STORAGE ==
+const KEY = "wp_v1";
+const memory = {};
+const store = {
+  get(k) { try { return localStorage.getItem(k) ?? memory[k] ?? null; } catch { return memory[k] ?? null; } },
+  set(k, v) { memory[k] = v; try { localStorage.setItem(k, v); } catch { toast("Penyimpanan perangkat penuh atau diblokir."); } },
+  remove(k) { delete memory[k]; try { localStorage.removeItem(k); } catch {} }
+};
+let cloud = null, unsubscribe = null, remoteReady = false, flushing = false, syncError = "";
+
+function loadLocal() {
+  try {
+    const saved = JSON.parse(store.get(KEY) || "{}");
+    state.records = saved.records || {};
+    state.dirty = new Set(saved.dirty || []);
+  } catch { state.records = {}; state.dirty = new Set(); }
+}
+function saveLocal() {
+  store.set(KEY, JSON.stringify({ records: state.records, dirty: [...state.dirty] }));
+}
+function writeRecord(id, module, data, deleted = false) {
+  const prev = state.records[id];
+  state.records[id] = { id, module, data, deleted, updatedAt: Math.max(Date.now(), (prev?.updatedAt || 0) + 1) };
+  state.dirty.add(id);
+}
+function commit() { saveLocal(); render(); updateStatus(); flush(); }
+function putRecord(id, module, data) { writeRecord(id, module, data); commit(); }
+function removeRecord(id) {
+  const r = state.records[id];
+  writeRecord(id, r.module, r.data, true);
+  commit();
+}
+function seedIfEmpty() {
+  if (Object.keys(state.records).length) return;
+  const add = (id, module, data) => { state.records[id] = { id, module, data, deleted: false, updatedAt: 1 }; state.dirty.add(id); };
+  add("p-saya", "orang", { nama: "Saya", peran: "Saya" });
+  add("p-pasangan", "orang", { nama: "Pasangan", peran: "Pasangan" });
+  TEMPLATE.forEach(([p, kategori, tugas, prioritas, catatan], i) =>
+    add(`tpl-${String(i).padStart(2, "0")}`, "checklist", { tugas, periode: PERIODS[p], kategori, prioritas, status: "Belum", catatan: catatan || "" }));
+  saveLocal();
+}
+
+function startSync() {
+  const { fs, db } = cloud;
+  const col = fs.collection(db, "weddings", WEDDING_ID, "records");
+  unsubscribe = fs.onSnapshot(col, { includeMetadataChanges: true }, snap => {
+    let changed = mergeRemote(snap.docs.map(d => d.data()));
+    if (!snap.metadata.fromCache) {
+      remoteReady = true; syncError = "";
+      if (!Object.keys(state.records).length) { seedIfEmpty(); changed = true; }
+      flush();
+    }
+    if (changed) { saveLocal(); render(); }
+    updateStatus();
+  }, err => {
+    remoteReady = false;
+    syncError = err.code === "permission-denied" ? "Akses ditolak. Periksa Security Rules." : "Gagal sinkron.";
+    toast(syncError); updateStatus();
+  });
+}
+function mergeRemote(list) {
+  let changed = false;
+  for (const r of list) {
+    if (!r?.id || !r.module) continue;
+    const local = state.records[r.id];
+    if (local && local.updatedAt > r.updatedAt) { state.dirty.add(r.id); continue; }
+    if (!local || local.updatedAt < r.updatedAt || state.dirty.has(r.id)) {
+      state.records[r.id] = r;
+      state.dirty.delete(r.id);
+      changed = true;
+    }
+  }
+  return changed;
+}
+// Transaksi: data lama dari perangkat offline tidak menimpa data yang lebih baru.
+async function pushRecord(id) {
+  const { fs, db } = cloud;
+  const ref = fs.doc(db, "weddings", WEDDING_ID, "records", id);
+  const sent = state.records[id];
+  await fs.runTransaction(db, async tx => {
+    const snap = await tx.get(ref);
+    if (!snap.exists() || snap.data().updatedAt < sent.updatedAt) tx.set(ref, sent);
+  });
+  if (state.records[id]?.updatedAt === sent.updatedAt) state.dirty.delete(id);
+}
+async function flush() {
+  if (!cloud || !state.user || !remoteReady || flushing || !navigator.onLine || !state.dirty.size) return;
+  flushing = true; updateStatus();
+  let ok = true;
+  try {
+    const ids = [...state.dirty];
+    for (let i = 0; i < ids.length; i += 10) await Promise.all(ids.slice(i, i + 10).map(pushRecord));
+    syncError = "";
+  } catch (e) {
+    ok = false; syncError = "Gagal menyimpan ke cloud, akan dicoba lagi.";
+    console.warn(e);
+  }
+  saveLocal(); flushing = false; updateStatus();
+  if (ok && state.dirty.size) flush();
+}
+function updateStatus() {
+  let s = "synced", text = "Tersinkron", tip = "";
+  if (!cloudEnabled) { s = "offline"; text = "Offline"; tip = "Firebase belum dikonfigurasi. Data tersimpan di perangkat ini."; }
+  else if (!navigator.onLine || !cloud || !remoteReady || syncError) { s = "offline"; text = "Offline"; tip = syncError || "Perubahan disimpan di perangkat dan dikirim saat online."; }
+  else if (flushing || state.dirty.size) { s = "saving"; text = "Menyimpan…"; }
+  $$("[data-status]").forEach(el => { el.dataset.s = s; el.textContent = text; el.title = tip; });
+}
+window.addEventListener("online", () => { if (cloudEnabled && !cloud) location.reload(); else { updateStatus(); flush(); } });
+window.addEventListener("offline", updateStatus);
+setInterval(flush, 20000);
+
+// == SECTION: AUTH ==
+const allowed = email => ALLOWED_EMAILS.some(e => e.toLowerCase() === String(email).toLowerCase());
+
+async function startAuth() {
+  if (!cloudEnabled) { loadLocal(); seedIfEmpty(); return startApp(); }
+  showGate("Memuat…");
+  try {
+    const [app, auth, fs] = await Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map(f => import(SDK + f)));
+    const fb = app.initializeApp(firebaseConfig);
+    cloud = { auth, fs, authn: auth.getAuth(fb), db: fs.getFirestore(fb) };
+    auth.onAuthStateChanged(cloud.authn, onUser);
+  } catch (e) {
+    console.warn(e);
+    // SDK gagal dimuat (offline): hanya perangkat yang pernah login yang boleh membuka data lokal.
+    if (allowed(store.get("wp_email"))) { loadLocal(); startApp(); }
+    else showGate("Tidak bisa memuat layanan login. Sambungkan internet lalu muat ulang.");
+  }
+}
+function onUser(user) {
+  unsubscribe?.(); unsubscribe = null; remoteReady = false;
+  state.user = null;
+  if (!user) return showGate("Masuk dengan akun Google yang terdaftar.", true);
+  if (!allowed(user.email)) {
+    cloud.auth.signOut(cloud.authn);
+    return toast(`${user.email} tidak terdaftar di ALLOWED_EMAILS.`);
+  }
+  state.user = user;
+  store.set("wp_email", user.email);
+  loadLocal(); startApp(); startSync();
+}
+function showGate(message, withButton) {
+  state.started = false;
+  $("#app").hidden = true;
+  $$("dialog[open]").forEach(d => d.close());
+  const gate = $("#gate");
+  gate.hidden = false;
+  gate.replaceChildren(h("h1", {}, "Wedding Planner"), h("p", { class: "muted" }, message),
+    withButton ? h("button", { class: "primary", onclick: login }, "Masuk dengan Google") : "");
+}
+async function login() {
+  try { await cloud.auth.signInWithPopup(cloud.authn, new cloud.auth.GoogleAuthProvider()); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked") toast("Popup diblokir. Izinkan popup lalu coba lagi.");
+    else if (e.code === "auth/unauthorized-domain") toast("Domain ini belum ditambahkan di Authorized domains Firebase.");
+    else if (e.code !== "auth/popup-closed-by-user") toast("Login gagal. Coba lagi.");
+  }
+}
+async function logout() {
+  const pending = state.dirty.size;
+  const msg = pending ? `Ada ${pending} perubahan yang belum tersinkron dan akan tetap disimpan di perangkat ini. Keluar?` : "Keluar dari akun ini?";
+  if (!(await askConfirm(msg, "Keluar"))) return;
+  if (!pending) store.remove(KEY);
+  store.remove("wp_email");
+  state.records = {}; state.dirty = new Set();
+  await cloud.auth.signOut(cloud.authn);
+}
+
+// == SECTION: ENGINE ==
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.dataset.value = el.value = v;
+    else if (k === "checked") el.checked = true;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false));
+  if (tag === "select" && attrs.value != null) el.value = attrs.value;
+  return el;
+}
+const num = v => Number.isFinite(Number(v)) ? Number(v) : 0;
+const rupiah = v => "Rp " + Math.round(num(v)).toLocaleString("id-ID");
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function parseDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  if (!m) return null;
+  const d = new Date(+m[1], m[2] - 1, +m[3]);
+  return d.getDate() === +m[3] ? d : null;
+}
+const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const fmtDate = s => { const d = parseDate(s); return d ? `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}` : ""; };
+function daysUntil(s) {
+  const d = parseDate(s);
+  if (!d) return null;
+  const now = new Date();
+  return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+}
+// Tenggat kosong dihitung otomatis dari tanggal hari H dan label periode.
+function autoDate(periode) {
+  const wedding = parseDate(meta().info.tanggal);
+  if (!wedding || !periode) return "";
+  if (/hari\s*h/i.test(periode)) return isoDate(wedding);
+  const m = /(\d+)\s*(bulan|minggu|hari)/i.exec(periode);
+  if (!m) return "";
+  const d = new Date(wedding), n = +m[1], unit = m[2].toLowerCase();
+  if (unit === "bulan") {
+    d.setDate(1); d.setMonth(d.getMonth() - n);
+    d.setDate(Math.min(wedding.getDate(), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+  } else d.setDate(d.getDate() - n * (unit === "minggu" ? 7 : 1));
+  return isoDate(d);
+}
+const dueOf = (def, r) => def.roles?.date ? r.data[def.roles.date] || autoDate(r.data[def.groupBy]) : "";
+
+const asList = v => Array.isArray(v) ? v : [];
+const safeUrl = v => /^https?:\/\//i.test(v || "");
+function plainValue(f, v) {
+  if (f.type === "checkbox") return v ? "Ya" : "Tidak";
+  if (v === undefined || v === null || v === "") return "";
+  if (f.type === "currency") return rupiah(v);
+  if (f.type === "number") return num(v).toLocaleString("id-ID");
+  if (f.type === "date") return fmtDate(v);
+  if (f.type === "person") return personName(v) || "";
+  if (f.type === "multiselect") return asList(v).join(", ");
+  return String(v);
+}
+function cellValue(def, f, r) {
+  const v = r.data[f.key];
+  if (f.key === def.roles?.date) {
+    const due = dueOf(def, r), left = daysUntil(due);
+    if (!due) return "—";
+    return h("span", { class: !isDone(def, r) && left < 0 ? "late" : "" }, fmtDate(due) + (v ? "" : " (otomatis)"));
+  }
+  if (f.type === "url" && safeUrl(v)) return h("a", { href: v, target: "_blank", rel: "noopener" }, "Buka tautan");
+  if (f.type === "phone" && v) return h("a", { href: "tel:" + String(v).replace(/[^\d+]/g, "") }, String(v));
+  return plainValue(f, v) || "—";
+}
+
+const uiOf = key => state.ui[key] ||= { q: "", filters: {}, sort: "", dir: 1, open: false };
+const filterable = f => ["select", "multiselect", "person", "checkbox"].includes(f.type);
+
+function filteredItems(def) {
+  const ui = uiOf(def.key), q = ui.q.trim().toLowerCase();
+  return itemsOf(def.key).filter(r => {
+    if (q && !def.fields.some(f => plainValue(f, r.data[f.key]).toLowerCase().includes(q))) return false;
+    return Object.entries(ui.filters).every(([key, want]) => {
+      const f = fieldOf(def, key);
+      if (!f || want === "") return true;
+      if (f.type === "checkbox") return Boolean(r.data[key]) === (want === "1");
+      return f.type === "multiselect" ? asList(r.data[key]).includes(want) : r.data[key] === want;
+    });
+  });
+}
+function sortKey(def, f, r) {
+  if (f.key === def.roles?.date) return dueOf(def, r);
+  if (["number", "currency"].includes(f.type)) return r.data[f.key] === "" || r.data[f.key] == null ? "" : num(r.data[f.key]);
+  if (f.type === "date") return r.data[f.key] || "";
+  if (f.type === "select") { const i = f.options.indexOf(r.data[f.key]); return i < 0 ? "" : i; }
+  return plainValue(f, r.data[f.key]).toLowerCase();
+}
+function sortItems(def, list) {
+  const ui = uiOf(def.key);
+  const f = fieldOf(def, ui.sort) || fieldOf(def, def.roles?.date) || fieldOf(def, def.titleField);
+  return list.sort((a, b) => {
+    const x = sortKey(def, f, a), y = sortKey(def, f, b);
+    if (x === y) return a.id.localeCompare(b.id);
+    if (x === "") return 1;
+    if (y === "") return -1;
+    return (x > y ? 1 : -1) * ui.dir;
+  });
+}
+function groupItems(def, list) {
+  const f = fieldOf(def, def.groupBy);
+  if (!f) return [["", list]];
+  const groups = f.options.map(o => [o, list.filter(r => r.data[f.key] === o)]);
+  groups.push(["Tanpa " + f.label.toLowerCase(), list.filter(r => !f.options.includes(r.data[f.key]))]);
+  return groups.filter(g => g[1].length);
+}
+
+function renderModule(key) {
+  const def = moduleDef(key), ui = uiOf(key);
+  const results = h("div", { id: "results" });
+  const refresh = () => renderResults(def, results);
+  const filters = h("div", { class: "filters", hidden: !ui.open }, def.fields.filter(filterable).map(f => filterSelect(f, ui, refresh)), sortControls(def, ui, refresh));
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, def.label), h("button", { class: "primary", onclick: () => openForm(key) }, "Tambah " + def.item)),
+    h("div", { class: "tools" },
+      h("input", { type: "search", placeholder: "Cari " + def.item, "aria-label": "Cari", value: ui.q, oninput: e => { ui.q = e.target.value; refresh(); } }),
+      h("button", { onclick: () => { ui.open = !ui.open; filters.hidden = !ui.open; } }, "Filter & urut"),
+      filters),
+    results);
+  refresh();
+}
+function filterSelect(f, ui, refresh) {
+  const opts = f.type === "person" ? itemsOf("orang").map(p => [p.id, p.data.nama])
+    : f.type === "checkbox" ? [["1", "Ya"], ["0", "Tidak"]] : f.options.map(o => [o, o]);
+  return h("select", { "aria-label": "Filter " + f.label, value: ui.filters[f.key] || "", onchange: e => { ui.filters[f.key] = e.target.value; refresh(); } },
+    h("option", { value: "" }, f.label + ": semua"), opts.map(([v, t]) => h("option", { value: v }, t)));
+}
+function sortControls(def, ui, refresh) {
+  return [
+    h("select", { "aria-label": "Urutkan", value: ui.sort, onchange: e => { ui.sort = e.target.value; refresh(); } },
+      h("option", { value: "" }, "Urutan bawaan"), def.fields.map(f => h("option", { value: f.key }, "Urut: " + f.label))),
+    h("button", { onclick: e => { ui.dir *= -1; e.target.textContent = ui.dir > 0 ? "Naik (A–Z)" : "Turun (Z–A)"; refresh(); } }, ui.dir > 0 ? "Naik (A–Z)" : "Turun (Z–A)")
+  ];
+}
+function renderResults(def, box) {
+  const list = sortItems(def, filteredItems(def));
+  if (!list.length) {
+    const none = !itemsOf(def.key).length;
+    return box.replaceChildren(h("p", { class: "panel empty" }, none ? `Belum ada ${def.item}. Tekan "Tambah ${def.item}" untuk mulai.` : "Tidak ada yang cocok. Ubah pencarian atau filter."));
+  }
+  box.replaceChildren(...groupItems(def, list).flatMap(([name, rows]) => [
+    name ? h("div", { class: "group" }, h("h2", {}, name), def.doneValue ? h("span", { class: "muted small" }, `${rows.filter(r => isDone(def, r)).length}/${rows.length} selesai`) : "") : "",
+    h("div", { class: "cards" }, rows.map(r => cardView(def, r))),
+    tableView(def, rows, () => renderResults(def, box))
+  ]));
+}
+function tickButton(def, r) {
+  if (!def.doneValue) return "";
+  const done = isDone(def, r), f = fieldOf(def, def.roles.status);
+  const next = done ? f.options.find(o => o !== def.doneValue) || "" : def.doneValue;
+  return h("button", { class: "tick", "aria-label": done ? "Tandai belum selesai" : "Tandai selesai", "aria-pressed": String(done), onclick: () => putRecord(r.id, r.module, { ...r.data, [f.key]: next }) }, done ? "✓" : "");
+}
+function rowActions(def, r) {
+  return [h("button", { onclick: () => openForm(def.key, r.id) }, "Edit"), h("button", { class: "danger", onclick: () => confirmDelete(def, r) }, "Hapus")];
+}
+function cardView(def, r) {
+  const shown = def.fields.filter(f => f.key !== def.titleField && f.key !== def.groupBy && (plainValue(f, r.data[f.key]) && !(f.type === "checkbox" && !r.data[f.key]) || f.key === def.roles?.date && dueOf(def, r)));
+  return h("article", { class: "card" + (isDone(def, r) ? " done" : "") },
+    h("div", { class: "title" }, tickButton(def, r), h("span", { class: "name" }, r.data[def.titleField] || "(tanpa nama)")),
+    h("dl", {}, shown.map(f => [h("dt", {}, f.label), h("dd", {}, cellValue(def, f, r))])),
+    h("div", { class: "row" }, rowActions(def, r)));
+}
+function tableView(def, rows, refresh) {
+  const ui = uiOf(def.key), cols = def.fields.filter(f => f.col);
+  const head = cols.map(f => h("th", {}, h("button", { onclick: () => { ui.dir = ui.sort === f.key ? -ui.dir : 1; ui.sort = f.key; refresh(); } },
+    f.label + (ui.sort === f.key ? (ui.dir > 0 ? " ▲" : " ▼") : ""))));
+  return h("div", { class: "tablewrap" }, h("table", {},
+    h("thead", {}, h("tr", {}, head, h("th", {}, "Aksi"))),
+    h("tbody", {}, rows.map(r => h("tr", { class: isDone(def, r) ? "done" : "" },
+      cols.map(f => h("td", { class: ["currency", "number"].includes(f.type) ? "num" : "" },
+        f.key === def.titleField ? h("div", { class: "title" }, tickButton(def, r), h("span", { class: "name" }, r.data[f.key] || "")) : cellValue(def, f, r))),
+      h("td", { class: "act" }, rowActions(def, r)))))));
+}
+
+function inputFor(f, v) {
+  const id = "f_" + f.key;
+  if (f.type === "notes") return h("textarea", { id, value: v ?? "", maxlength: 2000 });
+  if (f.type === "checkbox") return h("input", { id, type: "checkbox", checked: Boolean(v) });
+  if (f.type === "select") {
+    const opts = v && !f.options.includes(v) ? [v, ...f.options] : f.options;
+    return h("select", { id, value: v ?? "" }, h("option", { value: "" }, "— pilih —"), opts.map(o => h("option", { value: o }, o)));
+  }
+  if (f.type === "person") return h("select", { id, value: personName(v) ? v : "" }, h("option", { value: "" }, "— pilih —"), itemsOf("orang").map(p => h("option", { value: p.id }, p.data.nama)));
+  if (f.type === "multiselect") return h("div", { id, class: "row" }, f.options.map(o => h("label", { class: "check" }, h("input", { type: "checkbox", value: o, checked: asList(v).includes(o) }), o)));
+  if (f.type === "currency") return h("input", { id, inputmode: "numeric", placeholder: "Rp 0", value: v === "" || v == null ? "" : rupiah(v), oninput: e => { const d = e.target.value.replace(/\D/g, "").slice(0, 13); e.target.value = d ? rupiah(d) : ""; } });
+  const type = { number: "number", date: "date", url: "url", phone: "tel" }[f.type] || "text";
+  return h("input", { id, type, value: v ?? "", step: f.type === "number" ? "any" : false, maxlength: 300 });
+}
+function readInput(f, el) {
+  if (f.type === "checkbox") return el.checked;
+  if (f.type === "multiselect") return $$("input:checked", el).map(i => i.value);
+  const raw = el.value.trim();
+  if (f.type === "currency") return raw ? Number(raw.replace(/\D/g, "")) : "";
+  if (f.type === "number") return el.validity.badInput ? NaN : raw === "" ? "" : Number(raw);
+  if (f.type === "url" && raw && !/^[a-z][a-z0-9+.-]*:/i.test(raw)) return "https://" + raw;
+  return raw;
+}
+function fieldError(f, v) {
+  if (f.required && (v === "" || v == null || Array.isArray(v) && !v.length)) return `${f.label} wajib diisi.`;
+  if (v === "") return "";
+  if (f.type === "number" && !Number.isFinite(v)) return `${f.label} harus berupa angka.`;
+  if (f.type === "phone" && !/^\+?[\d\s()-]{6,20}$/.test(v)) return `${f.label}: isi 6–20 digit, boleh diawali +.`;
+  if (f.type === "url" && !safeUrl(v)) return `${f.label} harus tautan http atau https.`;
+  if (f.key === "email" && !/^\S+@\S+\.\S+$/.test(v)) return "Format email belum benar.";
+  return "";
+}
+function openForm(key, id) {
+  const def = moduleDef(key), rec = id ? state.records[id] : null;
+  const data = rec ? rec.data : defaultsFor(def);
+  const error = h("p", { class: "err", role: "alert" });
+  const inputs = def.fields.map(f => ({ f, el: inputFor(f, data[f.key]) }));
+  const dlg = $("#dlg");
+  const save = () => {
+    const out = { ...(id ? state.records[id]?.data : {}) };
+    for (const { f, el } of inputs) {
+      out[f.key] = readInput(f, el);
+      const msg = fieldError(f, out[f.key]) || (el.validity?.badInput ? `${f.label} belum valid.` : "");
+      if (msg) { error.textContent = msg; el.focus?.(); return; }
+    }
+    dlg.close();
+    putRecord(id || newId(), key, out);
+    toast("Tersimpan");
+  };
+  dlg.replaceChildren(
+    h("h2", {}, `${id ? "Edit" : "Tambah"} ${def.item}`),
+    ...inputs.map(({ f, el }) => f.type === "checkbox" ? h("label", { class: "f check" }, el, f.label)
+      : f.type === "multiselect" ? h("div", { class: "f" }, f.label, el)
+      : h("label", { class: "f" }, f.label + (f.required ? " *" : ""), el)),
+    error,
+    h("div", { class: "actions" }, h("button", { onclick: () => dlg.close() }, "Batal"), h("button", { class: "primary", onclick: save }, "Simpan")));
+  dlg.showModal();
+}
+function defaultsFor(def) {
+  const out = {};
+  if (def.groupBy) out[def.groupBy] = fieldOf(def, def.groupBy).options[0];
+  if (def.roles?.status) out[def.roles.status] = fieldOf(def, def.roles.status).options[0];
+  return out;
+}
+function askConfirm(message, yes = "Hapus") {
+  const dlg = $("#ask");
+  return new Promise(resolve => {
+    const done = v => { dlg.close(); resolve(v); };
+    dlg.replaceChildren(h("p", {}, message), h("div", { class: "actions" },
+      h("button", { onclick: () => done(false) }, "Batal"), h("button", { class: "primary", onclick: () => done(true) }, yes)));
+    dlg.oncancel = () => resolve(false);
+    dlg.showModal();
+  });
+}
+async function confirmDelete(def, r) {
+  let note = "";
+  if (def.key === "orang") {
+    const used = Object.values(state.records).filter(x => !x.deleted && x.module !== "_meta" && x.id !== r.id && Object.values(x.data).includes(r.id)).length;
+    if (used) note = ` Orang ini dipakai di ${used} data; kolom PIC/pembayarnya akan kosong.`;
+  }
+  if (await askConfirm(`Hapus "${r.data[def.titleField] || def.item}"?${note}`)) removeRecord(r.id);
+}
+
+// == SECTION: MODULES ==
+// Modul tabel baru cukup ditambahkan di CONFIG; navigasi dan engine mengikutinya otomatis.
+let chart = null;
+
+function renderHome() {
+  const def = moduleDef("checklist"), tasks = itemsOf("checklist"), info = meta().info;
+  $("#view").replaceChildren(heroView(info), h("div", { class: "grid" },
+    progressView(def, tasks), budgetView(def, tasks, info), nearestView(def, tasks), chartView()));
+  drawChart(def, tasks);
+}
+function heroView(info) {
+  const left = daysUntil(info.tanggal);
+  const names = [info.nama1, info.nama2].filter(Boolean).join(" & ") || "Pernikahan kami";
+  const big = left === null ? "?" : left === 0 ? "Hari H" : Math.abs(left).toLocaleString("id-ID");
+  const sub = left === null ? "Tanggal belum diisi" : left > 0 ? "hari lagi menuju hari bahagia" : left < 0 ? "hari sejak hari bahagia" : "Selamat menempuh hidup baru";
+  return h("section", { class: "hero" }, h("h1", {}, names), h("div", { class: "big" }, big), h("p", {}, sub),
+    h("p", {}, [fmtDate(info.tanggal), info.lokasi].filter(Boolean).join(", ")),
+    left === null ? h("button", { onclick: () => go("settings") }, "Isi tanggal pernikahan") : "");
+}
+function progressView(def, tasks) {
+  const done = tasks.filter(r => isDone(def, r)).length;
+  const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+  return h("section", { class: "panel" }, h("h2", {}, `Checklist ${pct}%`),
+    h("div", { class: "melati", role: "img", "aria-label": `${pct}% selesai` }, Array.from({ length: 20 }, (_, i) => h("i", { class: i < Math.floor(pct / 5) ? "on" : "" }))),
+    h("p", { class: "muted small" }, `${done} dari ${tasks.length} tugas selesai`));
+}
+function budgetView(def, tasks, info) {
+  const sum = key => tasks.reduce((a, r) => a + num(r.data[key]), 0);
+  const plan = sum(def.roles.budget), paid = sum(def.roles.actual), target = num(info.anggaran);
+  const line = (label, v, cls) => h("div", { class: "money" }, h("span", {}, label), h("b", { class: cls || "" }, rupiah(v)));
+  return h("section", { class: "panel" }, h("h2", {}, "Anggaran"),
+    target ? line("Target total", target) : "",
+    line("Rencana (dari tugas)", plan), line("Realisasi", paid),
+    line(plan - paid < 0 ? "Melebihi rencana" : "Sisa rencana", Math.abs(plan - paid), plan < paid ? "late" : ""),
+    target && plan > target ? h("p", { class: "late small" }, `Rencana melebihi target ${rupiah(plan - target)}.`) : "",
+    plan || paid ? "" : h("p", { class: "muted small" }, "Isi kolom Anggaran dan Realisasi pada tugas di Checklist."));
+}
+// Tenggat otomatis yang sudah lewat tidak boleh menutupi tenggat dan pembayaran yang nyata.
+const catchUp = (def, r) => !r.data[def.roles.date] && daysUntil(dueOf(def, r)) < 0;
+
+function nearestView(def, tasks) {
+  const list = tasks.filter(r => !isDone(def, r) && dueOf(def, r))
+    .sort((a, b) => catchUp(def, a) - catchUp(def, b) || dueOf(def, a).localeCompare(dueOf(def, b)) || a.id.localeCompare(b.id)).slice(0, 5);
+  return h("section", { class: "panel" }, h("h2", {}, "Tugas & pembayaran terdekat"),
+    list.length ? list.map(r => {
+      const left = daysUntil(dueOf(def, r)), owe = num(r.data[def.roles.budget]) - num(r.data[def.roles.actual]);
+      return h("button", { class: "near", onclick: () => openForm("checklist", r.id) },
+        h("span", {}, r.data[def.titleField], h("br"), h("span", { class: "small muted" }, [fmtDate(dueOf(def, r)), personName(r.data.pic), owe > 0 ? "Bayar " + rupiah(owe) : ""].filter(Boolean).join(", "))),
+        h("span", { class: "small " + (left < 0 ? "late" : "muted") }, catchUp(def, r) ? "Perlu dikejar" : left < 0 ? `Terlambat ${-left} hr` : left === 0 ? "Hari ini" : `${left} hr lagi`));
+    }) : h("p", { class: "muted" }, "Belum ada tenggat. Isi tanggal pernikahan di Pengaturan atau tenggat pada tugas."));
+}
+function chartView() {
+  return h("section", { class: "panel", id: "chartBox" }, h("h2", {}, "Anggaran per kategori"), h("div", { class: "chart" }, h("canvas", { id: "chart", role: "img", "aria-label": "Anggaran dan realisasi per kategori" })));
+}
+function drawChart(def, tasks) {
+  chart?.destroy(); chart = null;
+  const box = $("#chartBox"), sums = new Map();
+  for (const r of tasks) {
+    const plan = num(r.data[def.roles.budget]), paid = num(r.data[def.roles.actual]);
+    if (!plan && !paid) continue;
+    const key = r.data[def.roles.category] || "Lainnya", s = sums.get(key) || [0, 0];
+    sums.set(key, [s[0] + plan, s[1] + paid]);
+  }
+  if (!window.Chart || !sums.size) { box.hidden = true; return; }
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  chart = new window.Chart($("#chart"), {
+    type: "bar",
+    data: { labels: [...sums.keys()], datasets: [
+      { label: "Anggaran", data: [...sums.values()].map(v => v[0]), backgroundColor: css("--sirih") },
+      { label: "Realisasi", data: [...sums.values()].map(v => v[1]), backgroundColor: css("--emas") }] },
+    options: { indexAxis: "y", maintainAspectRatio: false, animation: false, color: css("--ink"),
+      scales: { x: { ticks: { color: css("--muted"), maxTicksLimit: 4, callback: v => rupiah(v) }, grid: { color: css("--line") } }, y: { ticks: { color: css("--muted") }, grid: { display: false } } },
+      plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${rupiah(c.raw)}` } } } }
+  });
+}
+
+// == SECTION: SETTINGS ==
+function renderSettings() {
+  $("#view").replaceChildren(
+    h("div", { class: "head" }, h("h1", {}, "Pengaturan")),
+    infoForm(),
+    ...Object.keys(CONFIG.modules).map(moduleSettings),
+    cloudEnabled && state.user ? h("button", { onclick: logout }, `Keluar (${state.user.email})`) : "");
+}
+function infoForm() {
+  const info = meta().info;
+  const defs = [
+    { key: "nama1", label: "Nama mempelai 1", type: "text" }, { key: "nama2", label: "Nama mempelai 2", type: "text" },
+    { key: "tanggal", label: "Tanggal pernikahan", type: "date" }, { key: "lokasi", label: "Lokasi", type: "text" },
+    { key: "anggaran", label: "Target anggaran total", type: "currency" }];
+  const inputs = defs.map(f => ({ f, el: inputFor(f, info[f.key]) }));
+  const save = () => {
+    const out = {};
+    for (const { f, el } of inputs) {
+      if (el.validity.badInput) return toast(f.label + " belum lengkap.");
+      out[f.key] = readInput(f, el);
+    }
+    document.activeElement?.blur();
+    saveMeta(m => m.info = out);
+    toast("Info pernikahan tersimpan");
+  };
+  return h("section", { class: "panel", style: "margin-bottom:14px" }, h("h2", {}, "Info pernikahan"),
+    inputs.map(({ f, el }) => h("label", { class: "f" }, f.label, el)),
+    h("div", { class: "actions" }, h("button", { class: "primary", onclick: save }, "Simpan info")));
+}
+const openPanels = new Set();
+function panel(id, title, ...body) {
+  return h("details", { class: "panel", open: openPanels.has(id), ontoggle: e => e.target.open ? openPanels.add(id) : openPanels.delete(id) }, h("summary", {}, title), body);
+}
+// Setelah aksi pada satu kontrol, lepaskan fokus agar halaman digambar ulang.
+function applySetting(change) { document.activeElement?.blur(); saveMeta(change); }
+
+function moduleSettings(key) {
+  const def = moduleDef(key);
+  const rename = (path, fallback) => h("input", { value: path === key ? def.label : fieldOf(def, path.split(":")[1]).label, maxlength: 60, "aria-label": "Label " + fallback,
+    onchange: e => applySetting(m => { const v = e.target.value.trim(); if (v) m.labels[path] = v; else delete m.labels[path]; }) });
+  return panel(key, "Modul " + def.label,
+    h("label", { class: "f" }, "Nama modul", rename(key, def.label)),
+    def.fields.map(f => fieldSettings(def, f, rename(`${key}:${f.key}`, f.label))),
+    newFieldForm(def));
+}
+function fieldSettings(def, f, labelInput) {
+  const custom = (meta().custom[def.key] || []).some(c => c.key === f.key);
+  const hasOptions = ["select", "multiselect"].includes(f.type);
+  return panel(`${def.key}:${f.key}`, `${f.label} (${FIELD_TYPES[f.type]})`,
+    h("label", { class: "f" }, "Label", labelInput),
+    hasOptions ? optionEditor(def, f) : "",
+    custom ? h("button", { class: "danger", onclick: () => deleteField(def, f) }, "Hapus field ini") : "");
+}
+function optionEditor(def, f) {
+  const path = `${def.key}:${f.key}`;
+  const add = h("input", { placeholder: "Opsi baru", maxlength: 60 });
+  const addOption = () => {
+    const v = add.value.trim();
+    if (!v || f.options.includes(v)) return toast(v ? "Opsi sudah ada." : "Tulis nama opsinya.");
+    applySetting(m => m.options[path] = [...f.options, v]);
+  };
+  return h("div", {}, h("div", { class: "small muted" }, "Opsi dropdown"),
+    f.options.map(o => h("div", { class: "opt" },
+      h("input", { value: o, "aria-label": "Opsi " + o, maxlength: 60, onchange: e => renameOption(def, f, o, e.target) }),
+      h("button", { class: "danger", onclick: () => deleteOption(def, f, o) }, "Hapus"))),
+    h("div", { class: "opt" }, add, h("button", { onclick: addOption }, "Tambah")));
+}
+function renameOption(def, f, old, input) {
+  const next = input.value.trim();
+  if (!next || f.options.includes(next)) { input.value = old; return next !== old && toast("Nama opsi kosong atau sudah ada."); }
+  for (const r of itemsOf(def.key)) {
+    const v = r.data[f.key];
+    if (v === old) writeRecord(r.id, r.module, { ...r.data, [f.key]: next });
+    else if (Array.isArray(v) && v.includes(old)) writeRecord(r.id, r.module, { ...r.data, [f.key]: v.map(x => x === old ? next : x) });
+  }
+  applySetting(m => {
+    m.options[`${def.key}:${f.key}`] = f.options.map(o => o === old ? next : o);
+    if (def.roles?.status === f.key && def.doneValue === old) m.done[def.key] = next;
+  });
+}
+async function deleteOption(def, f, o) {
+  if (def.roles?.status === f.key && o === def.doneValue) return toast("Opsi ini penanda selesai. Ganti namanya saja.");
+  if (f.options.length <= 1) return toast("Sisakan minimal satu opsi.");
+  if (await askConfirm(`Hapus opsi "${o}"? Data yang sudah memakainya tidak diubah.`)) applySetting(m => m.options[`${def.key}:${f.key}`] = f.options.filter(x => x !== o));
+}
+async function deleteField(def, f) {
+  if (await askConfirm(`Hapus field "${f.label}" dari ${def.label}?`)) applySetting(m => m.custom[def.key] = m.custom[def.key].filter(c => c.key !== f.key));
+}
+function newFieldForm(def) {
+  const name = h("input", { maxlength: 60 });
+  const type = h("select", {}, Object.entries(FIELD_TYPES).map(([v, t]) => h("option", { value: v }, t)));
+  const options = h("input", { placeholder: "Contoh: Ya, Tidak, Mungkin" });
+  const optionsRow = h("label", { class: "f", hidden: true }, "Opsi (pisahkan dengan koma)", options);
+  type.onchange = () => optionsRow.hidden = !["select", "multiselect"].includes(type.value);
+  const add = () => {
+    const label = name.value.trim(), list = [...new Set(options.value.split(",").map(s => s.trim()).filter(Boolean))];
+    if (!label) return toast("Isi nama field.");
+    if (def.fields.some(f => f.label.toLowerCase() === label.toLowerCase())) return toast("Nama field sudah dipakai.");
+    if (!optionsRow.hidden && !list.length) return toast("Isi minimal satu opsi.");
+    applySetting(m => (m.custom[def.key] ||= []).push({ key: "c_" + newId(), label, type: type.value, options: list, col: true }));
+    toast("Field ditambahkan");
+  };
+  return panel(def.key + ":+", "Tambah field baru",
+    h("label", { class: "f" }, "Nama field", name), h("label", { class: "f" }, "Tipe", type), optionsRow,
+    h("button", { class: "primary", onclick: add }, "Tambah field"));
+}
+
+// == SECTION: EXPORT ==
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = h("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportRows(key) {
+  const def = moduleDef(key);
+  const value = (f, r) => {
+    if (f.key === def.roles?.date) return fmtDate(dueOf(def, r));
+    const v = r.data[f.key];
+    if (["currency", "number"].includes(f.type)) return v === "" || v == null ? "" : num(v);
+    return plainValue(f, v);
+  };
+  const list = sortItems(def, itemsOf(key));
+  return [def.fields.map(f => f.label), ...list.map(r => def.fields.map(f => value(f, r)))];
+}
+function csvCell(v) {
+  let s = String(v);
+  if (typeof v === "string" && /^([=@]|[+-](?![\d\s]))/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+function exportCsv(key) {
+  const text = exportRows(key).map(row => row.map(csvCell).join(",")).join("\r\n");
+  download(`${key}-${isoDate(new Date())}.csv`, "\ufeff" + text, "text/csv;charset=utf-8");
+}
+function exportExcel() {
+  const X = window.XLSX;
+  if (!X) return toast("Library Excel belum termuat. Sambungkan internet lalu muat ulang.");
+  const book = X.utils.book_new(), used = new Set();
+  for (const key of Object.keys(CONFIG.modules)) {
+    const base = moduleDef(key).label.replace(/[\\/?*[\]:]/g, " ").slice(0, 28) || key;
+    let name = base, i = 2;
+    while (used.has(name.toLowerCase())) name = `${base} ${i++}`;
+    used.add(name.toLowerCase());
+    const rows = exportRows(key), sheet = X.utils.aoa_to_sheet(rows);
+    sheet["!cols"] = rows[0].map((_, c) => ({ wch: Math.min(60, Math.max(10, ...rows.map(r => String(r[c]).length))) }));
+    X.utils.book_append_sheet(book, sheet, name);
+  }
+  X.writeFile(book, `wedding-planner-${isoDate(new Date())}.xlsx`);
+}
+function exportJson() {
+  const records = Object.values(state.records).filter(r => !r.deleted);
+  download(`backup-wedding-${isoDate(new Date())}.json`, JSON.stringify({ app: "wedding-planner", version: 1, exportedAt: new Date().toISOString(), records }, null, 2), "application/json");
+}
+const isObject = v => v !== null && typeof v === "object" && !Array.isArray(v);
+function validBackup(json) {
+  return json?.app === "wedding-planner" && Array.isArray(json.records) && json.records.every(r =>
+    isObject(r) && typeof r.id === "string" && /^[\w-]{1,80}$/.test(r.id) && !r.id.startsWith("__") &&
+    typeof r.module === "string" && isObject(r.data));
+}
+async function importJson(file) {
+  let json;
+  try { json = JSON.parse(await file.text()); } catch { return toast("File bukan JSON yang valid."); }
+  if (!validBackup(json)) return toast("Ini bukan file backup Wedding Planner.");
+  if (!(await askConfirm(`Ganti SEMUA data dengan isi backup (${json.records.length} data)? Perubahan ini juga berlaku di perangkat pasangan.`, "Ganti data"))) return;
+  const incoming = new Set(json.records.map(r => r.id));
+  for (const r of Object.values(state.records)) if (!r.deleted && !incoming.has(r.id)) writeRecord(r.id, r.module, r.data, true);
+  for (const r of json.records) writeRecord(r.id, r.module, r.data);
+  commit();
+  toast("Import selesai");
+}
+function renderData() {
+  const file = h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: e => { const f = e.target.files[0]; e.target.value = ""; if (f) importJson(f); } });
+  const section = (title, ...body) => h("section", { class: "panel" }, h("h2", {}, title), h("div", { class: "row", style: "margin-top:12px" }, body));
+  $("#view").replaceChildren(h("div", { class: "head" }, h("h1", {}, "Data")), h("div", { class: "grid" },
+    section("Excel", h("button", { class: "primary", onclick: exportExcel }, "Export semua modul (.xlsx)")),
+    section("CSV per modul", Object.keys(CONFIG.modules).map(k => h("button", { onclick: () => exportCsv(k) }, `CSV ${moduleDef(k).label}`))),
+    section("Backup lengkap", h("button", { onclick: exportJson }, "Download backup JSON"), h("button", { onclick: () => file.click() }, "Import dari JSON"), file)));
+}
+
+// == SECTION: UI ==
+const ICONS = {
+  home: "M3 11l9-8 9 8M5 10v10h14V10", check: "M9 11l3 3 8-8M20 12v8H4V4h11",
+  people: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 010 7M18 14c3 1 4 3 4 7",
+  data: "M12 3v12M7 10l5 5 5-5M4 21h16", settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"
+};
+function icon(name) {
+  const t = document.createElement("template");
+  t.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name] || ICONS.check}"/></svg>`;
+  return t.content.firstChild;
+}
+function pages() {
+  return [["home", "Beranda", "home"],
+    ...Object.keys(CONFIG.modules).map(k => [k, moduleDef(k).label, CONFIG.modules[k].icon]),
+    ["data", "Data", "data"], ["settings", "Pengaturan", "settings"]];
+}
+function renderChrome() {
+  $$("[data-nav]").forEach(nav => nav.replaceChildren(...pages().map(([id, label, ic]) =>
+    h("button", { "aria-current": state.view === id ? "page" : false, onclick: () => go(id) }, icon(ic), h("span", {}, label)))));
+  const i = meta().info;
+  $$("[data-brand]").forEach(el => el.textContent = [i.nama1, i.nama2].filter(Boolean).join(" & ") || "Wedding Planner");
+  $("[data-logout]").hidden = !(cloudEnabled && state.user);
+}
+let renderPending = false;
+function render() {
+  if (!state.started) return;
+  // Jangan gambar ulang Pengaturan saat sedang mengetik (misalnya ada sinkron dari pasangan).
+  const a = document.activeElement;
+  if (state.view === "settings" && a?.matches("#view input, #view select")) { renderPending = true; return; }
+  renderPending = false;
+  renderChrome();
+  if (CONFIG.modules[state.view]) {
+    const box = $("#results");
+    if (box && box.dataset.page === state.view && document.activeElement?.matches("#view input[type=search]")) return renderResults(moduleDef(state.view), box);
+    renderModule(state.view);
+    $("#results").dataset.page = state.view;
+  } else ({ home: renderHome, data: renderData, settings: renderSettings })[state.view]();
+}
+function go(view) {
+  state.view = view;
+  document.activeElement?.blur();
+  render();
+  window.scrollTo(0, 0);
+}
+let toastTimer;
+function toast(message) {
+  const el = $("#toast");
+  el.textContent = message; el.hidden = false;
+  // Tampilkan di dalam dialog yang terbuka agar tidak tertutup.
+  ($("dialog[open]") || document.body).append(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.hidden = true, 3500);
+}
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  store.set("wp_theme", theme);
+}
+function startApp() {
+  state.started = true;
+  $("#gate").hidden = true;
+  $("#app").hidden = false;
+  render(); updateStatus();
+}
+$$("[data-theme-btn]").forEach(b => b.addEventListener("click", () => { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); render(); }));
+$("[data-logout]").addEventListener("click", logout);
+$("#view").addEventListener("focusout", () => setTimeout(() => renderPending && render(), 0));
+// Tab lain di perangkat yang sama (mode lokal).
+window.addEventListener("storage", e => { if (e.key === KEY && state.started) { loadLocal(); render(); flush(); } });
+setTheme(store.get("wp_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+// Tunggu script CDN (defer) sebelum menggambar grafik.
+window.addEventListener("load", () => state.view === "home" && render());
+startAuth();
+</script>
+</body>
+</html>
